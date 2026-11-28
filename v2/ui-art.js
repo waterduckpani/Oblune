@@ -105,7 +105,7 @@ export const SCREENS = [
   (g, W, H, P) => {
     frame(g, W, H, P); const ink = P.ink, u = H / 100, soft = mix(P.paper, ink, .35);
     rr(g, 26 * u, 10 * u, 130 * u, 80 * u, 6 * u); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = ink; g.lineWidth = 1.6 * u; g.stroke();
-    text(g, 'Dinner at Bombay Canteen', 36 * u, 24 * u, 8 * u, soft);
+    text(g, 'Dinner on Friday', 36 * u, 24 * u, 8 * u, soft);
     text(g, '₹ 2,400', 36 * u, 42 * u, 17 * u, ink, { w: 500, wide: true });
     [0, 1, 2, 3].forEach(i => { g.beginPath(); g.arc((42 + i * 13) * u, 66 * u, 5.5 * u, 0, Math.PI * 2); g.fillStyle = i ? mix(P.paper, ink, .15 + i * .08) : P.accent; g.fill(); });
     text(g, '÷ 4', 100 * u, 66 * u, 9 * u, ink, { mono: true });

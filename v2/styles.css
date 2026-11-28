@@ -1269,3 +1269,6 @@ html { scroll-padding-top: 96px; }
 .tab-ui .ch-tool.is-on .ch-tbg { fill: var(--accent); }
 .tab-ui .ch-tool.is-on .ch-ico { stroke: var(--paper); }
 .tab-screen .scr-off { z-index: 5; }
+
+/* privacy note under the brief */
+.bf-note { margin: 18px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); opacity: var(--c, 1); }
