@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "v2/styles.css"
+        ],
+        "createdAt": "2026-11-28T05:30:33.094Z",
+        "reason": "Claude's judgment: .cons uses a hard-stop solid-colour gradient as a scroll-scrubbed fill mask (outline-to-solid reveal); text ends solid ink"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "v2/index.html"
+        ],
+        "createdAt": "2026-11-28T05:30:33.108Z",
+        "reason": "Claude's judgment: traced SVG titles use a hard-stop solid-colour linearGradient as the fill-sweep mask; text ends solid ink"
+      }
+    ]
+  }
+}

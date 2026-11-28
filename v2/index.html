@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oblune — Drawn, then built</title>
+<meta name="description" content="Oblune is the one-person studio of Bharat Khanna: product design, websites, apps, dashboards, back ends and AI, drawn first and then built properly.">
+<meta name="theme-color" content="#e8edf2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oblune">
+<meta property="og:title" content="Oblune — Drawn, then built">
+<meta property="og:description" content="Oblune is the one-person studio of Bharat Khanna: product design, websites, apps, dashboards, back ends and AI, drawn first and then built properly.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Oblune mark beside the words: Drawn, then built.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Oblune — Drawn, then built">
+<meta name="twitter:description" content="Oblune is the one-person studio of Bharat Khanna: product design, websites, apps, dashboards, back ends and AI, drawn first and then built properly.">
+<meta name="twitter:image" content="/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  try { const s = localStorage.getItem('oblune:season'); if (s) document.documentElement.dataset.season = s; } catch (e) {}
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<!-- ============ INTRO: the tablet ============ -->
+<div class="intro" role="presentation"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" data-intro>
+  <a class="brand" href="#top" aria-label="Oblune, home">
+    <svg viewBox="2 64 336 80" aria-hidden="true"><path transform="translate(40 104) rotate(24)" fill-rule="evenodd" d="M35 0A35 35 0 1 1 -35 0A35 35 0 1 1 35 0ZM-7.638 -22.752A24 24 0 0 0 -7.638 22.752A12 29.5 0 0 1 -7.638 -22.752Z"/><path d="M103.60 140L104.40 132.30C107.30 138 113.60 141.30 121 141.30C135.20 141.30 144.50 130.80 144.50 115.600C144.50 100 135.900 89 121.800 89C114.300 89 107.700 92.300 104.500 97.800L104.500 65.600L92.300 65.600L92.300 140M104.600 115.100C104.600 106.200 110.100 100 118.500 100C127.100 100 132.200 106.300 132.200 115.100C132.200 123.900 127.100 130.100 118.500 130.100C110.100 130.100 104.600 124 104.600 115.100 M164.500 140L164.500 65.600L152.400 65.600L152.400 140 M208.800 90.600L208.800 116.500C208.800 125.900 205.100 130.400 197.400 130.400C190.600 130.400 186.900 126.600 186.900 117.200L186.900 90.600L174.700 90.600L174.700 121.500C174.700 133.600 181.400 141.300 192.800 141.300C199.400 141.300 205.800 138.100 208.800 133.400L209.700 140L221 140L221 90.600 M243.800 140L243.800 113.400C243.800 105.400 248.400 100.200 255.900 100.200C262.200 100.200 266.300 104.200 266.300 112.500L266.300 140L278.500 140L278.500 109.600C278.500 96.800 272.100 89.100 259.700 89.100C253 89.100 247 92 243.900 97L242.900 90.600L231.600 90.600L231.600 140 M310.600 141.300C323.500 141.300 332.500 134.800 334.600 124L323.300 124C321.900 128.700 317.500 131.300 310.800 131.300C302.700 131.300 298.100 126.900 297.200 118.200L334.400 118.100L334.400 114.400C334.400 99 325 89.100 310.200 89.100C295.700 89.100 285.600 99.800 285.600 115.300C285.600 130.600 295.900 141.300 310.600 141.300M310.300 99.100C317.600 99.100 322.300 103.600 322.300 110.400L297.500 110.400C298.700 103 303.100 99.100 310.300 99.100"/></svg>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="#practice">Practice</a>
+    <a href="#work">Work</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#founder">About</a>
+    <a href="#studio">Studio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-end">
+    <button class="snd" type="button" aria-pressed="false" aria-label="Sound" hidden>
+      <span>Sound</span><svg class="snd-line" viewBox="0 0 32 12" aria-hidden="true"><polyline points="0,6 32,6"/></svg>
+    </button>
+    <button class="season" type="button" aria-label="Switch season" aria-pressed="false">
+      <span class="season-opt" data-opt="winter">Winter</span>
+      <span class="season-track" aria-hidden="true"><i></i></span>
+      <span class="season-opt" data-opt="summer">Summer</span>
+    </button>
+  </div>
+</header>
+
+<div class="datum" aria-hidden="true"><i class="datum-line"></i></div>
+
+<!-- ============ TITLE BLOCK (fixed) ============ -->
+<aside class="tblock" aria-hidden="true" data-intro>
+  <div class="tb-row"><span>Oblune Studio</span><span class="tb-sheet">Sheet <b>01</b> / 10</span></div>
+  <div class="tb-row tb-name"><span class="tb-title">Plan, level 00</span><span class="tb-scale">1 : 500</span></div>
+  <div class="tb-row tb-sun"><span>Sun study</span><span class="tb-sunval">21.12 · 15:00 · 26°</span></div>
+</aside>
+
+<main id="top">
+
+<!-- ============ THE BUILD: hero plan → four layers ============ -->
+<section class="build" id="practice" aria-label="Practice">
+  <div class="build-pin">
+    <div class="sheet-grid" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"><i></i><i></i></div>
+
+    <p class="giant" aria-hidden="true">
+      <span class="tx" data-lines="Experience|design"></span>
+      <span class="tx" data-lines="Bespoke|software"></span>
+      <span class="tx" data-lines="AI, built|right in"></span>
+      <span class="tx" data-lines="My own|products"></span>
+    </p>
+
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <!-- dimension + annotation labels, projected from 3D -->
+    <div class="annos" aria-hidden="true">
+      <span class="anno" data-a="w">1 440 px</span>
+      <span class="anno" data-a="h">1 080 px</span>
+    </div>
+
+    <div class="hero">
+      <h1 class="hero-title" aria-label="Drawn, then built."><span class="tx" data-lines="Drawn,|then built."></span></h1>
+      <div class="hero-side">
+        <span class="rule"></span>
+        <p>Oblune is my independent studio for interfaces, AI&nbsp;experience design and bespoke software. Every project is drawn first, then built properly.</p>
+        <p class="fig-lead"><b>How to read this page.</b> The drawing is a website, wireframed. Scroll, and a crew builds it for real, one stage for each of the four things I do.</p>
+      </div>
+      <a class="cue" href="#practice-acts"><i></i><span>Scroll to build it</span></a>
+    </div>
+
+    <div class="acts" id="practice-acts">
+      <article class="act" data-act="0">
+        <h2 class="act-h"><b>1/4</b>Experience design</h2>
+        <p class="act-body">How software feels to use. I have designed interfaces since I was thirteen: research, flows, screens and the systems that keep them consistent.</p>
+        <p class="act-key"><span>In the drawing</span>The ground work. The grid is pegged out and the page is poured: research and a design system come before any screen goes up.</p>
+      </article>
+      <article class="act" data-act="1">
+        <h2 class="act-h"><b>2/4</b>Bespoke software</h2>
+        <p class="act-body">Websites, dashboards and back-end tools, engineered from nothing for one client. No templates, no theme with a new logo on it.</p>
+        <p class="act-key"><span>In the drawing</span>The build. The gantry lays the page down row by row and the crane sets the custom parts in place. Nothing comes from a template.</p>
+      </article>
+      <article class="act" data-act="2">
+        <h2 class="act-h"><b>3/4</b>AI, built in</h2>
+        <p class="act-body">AI experience design. I thread AI through the systems a business already runs, and design the moments people meet it. Where it doesn't help, it doesn't go in.</p>
+        <p class="act-key"><span>In the drawing</span>The blue wiring. The crane drops an AI assistant into a page that already works, and the wiring runs only to the parts it helps.</p>
+      </article>
+      <article class="act" data-act="3">
+        <h2 class="act-h"><b>4/4</b>My own products</h2>
+        <p class="act-body">I build my own products too. Seven of them, each designed and engineered from the first line.</p>
+        <p class="act-key"><span>In the drawing</span>The page goes live. Each lit tile is one of my products, labelled on the right.</p>
+        <a class="link" href="#work">See all the work <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+
+    <ol class="steps" aria-hidden="true">
+      <li><span>Experience design</span></li>
+      <li><span>Bespoke software</span></li>
+      <li><span>AI, built in</span></li>
+      <li><span>Own products</span></li>
+    </ol>
+
+    <div class="hud" aria-hidden="true">
+      <p class="hud-status">Setting out</p>
+      <div class="hud-bar"><i></i></div>
+      <p class="hud-meta"><span class="hud-lvl">Level 00 / 07</span><span class="hud-pct">000%</span></p>
+    </div>
+    <div class="notes" aria-hidden="true"></div>
+    <div class="levels" aria-hidden="true"></div>
+
+    <!-- product callouts for act 04 -->
+    <svg class="leaders" aria-hidden="true"></svg>
+    <div class="callouts" aria-hidden="true">
+      <span class="co"><small>01</small><span class="co-n">Mull<em>Split bills, settle over UPI</em></span></span>
+      <span class="co"><small>02</small><span class="co-n">Article<em>AI news in plain English, daily</em></span></span>
+      <span class="co"><small>03</small><span class="co-n">Alfard<em>An AI agent you run and approve</em></span></span>
+      <span class="co"><small>04</small><span class="co-n">Haqdar<em>Welfare schemes from a voice note</em></span></span>
+      <span class="co"><small>05</small><span class="co-n">Power &amp; Policy<em>The world economy, before breakfast</em></span></span>
+      <span class="co"><small>06</small><span class="co-n">Bite<em>A news feed that learns you</em></span></span>
+      <span class="co"><small>07</small><span class="co-n">Stocky<em>Learn investing on a live stock</em></span></span>
+      <span class="co"><small>08</small><span class="co-n">Yours next<em>The empty tile is for your project</em></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE WORK: a site plan, one building per project ============ -->
+<div class="match" aria-hidden="true" data-to="06" data-title="The work"></div>
+<section class="sec work sheet" id="work" data-sheet="06" data-sheet-title="The work" data-scale="8 projects">
+  <header class="sec-head">
+    <span class="rule"></span>
+    <p class="sec-no">06</p>
+    <h2 class="sec-title" aria-label="The work"><span class="tx" data-lines="The work"></span></h2>
+    <span class="guide g-cap"></span><span class="guide g-base"></span>
+    <p class="sec-meta">Own products · client work · a game</p>
+  </header>
+  <p class="sec-lead">Twelve things I have designed and built: my own products, work for clients, and a game. Each is drawn as what it actually is. Hover or tap one to read about it.</p>
+  <div class="site">
+    <div class="site-plan">
+      <svg class="site-svg" role="img" aria-label="Twelve projects drawn in isometric: Mull, Forbaxy, Article, OSSE, Haqdar, Viraj Mahajan, Power and Policy, Mahatta Home Stay, Alfard, Bite, Stocky and Vortex RP"></svg>
+      <p class="site-hint">Hover or tap a project</p>
+    </div>
+    <aside class="site-side">
+      <article class="site-card" aria-live="polite">
+        <div class="sc-top">
+          <p class="sc-no">Project <b>01</b> of 12</p>
+          <div class="sc-nav">
+            <button type="button" class="sc-prev" aria-label="Previous project">←</button>
+            <button type="button" class="sc-next" aria-label="Next project">→</button>
+          </div>
+        </div>
+        <h3 class="sc-name"><span class="cons">Mull</span></h3>
+        <p class="sc-lot"></p>
+        <p class="sc-brief"></p>
+        <p class="sc-k">In the drawing</p>
+        <ol class="sc-notes"></ol>
+        <dl class="sc-spec">
+          <div><dt>Platform</dt><dd class="sp-plat"></dd></div>
+          <div><dt>Built with</dt><dd class="sp-stack"></dd></div>
+          <div><dt>Role</dt><dd class="sp-role"></dd></div>
+          <div><dt>Type</dt><dd class="sp-h"></dd></div>
+        </dl>
+      </article>
+    </aside>
+  </div>
+</section>
+
+<div class="match" aria-hidden="true" data-to="07" data-title="Credentials"></div>
+<!-- ============ CREDENTIALS ============ -->
+<section class="sec creds sheet" id="credentials" data-sheet="07" data-sheet-title="Credentials" data-scale="1 : 1">
+  <header class="sec-head">
+    <span class="rule"></span>
+    <p class="sec-no">07</p>
+    <h2 class="sec-title" aria-label="Certified"><span class="tx" data-lines="Certified"></span></h2>
+    <span class="guide g-cap"></span><span class="guide g-base"></span>
+    <p class="sec-meta">Certificates and awards</p>
+  </header>
+  <div class="stamps">
+    <figure class="stamp" data-ring="Finalist · USAII · Global AI Hackathon · 2026 ·" data-ctr="AI"><svg viewBox="0 0 200 200"></svg><figcaption><b>Finalist, USAII Global AI Hackathon 2026</b><span>United States Artificial Intelligence Institute · Jun 2026</span><em>For Haqdar, in the undergraduate track against international teams</em></figcaption></figure>
+    <figure class="stamp" data-ring="Google · UX Design · Professional Certificate · 2025 ·" data-ctr="UX"><svg viewBox="0 0 200 200"></svg><figcaption><b>Google UX Design Professional Certificate</b><span>Google · Coursera · Apr 2025</span><em>Research, wireframes, Figma prototypes and usability testing</em></figcaption></figure>
+    <figure class="stamp" data-ring="Google · Digital Marketing · E-commerce · 2025 ·" data-ctr="DM"><svg viewBox="0 0 200 200"></svg><figcaption><b>Google Digital Marketing &amp; E-commerce Certificate</b><span>Google · Coursera · Jan 2025</span><em>The commerce side of the Shopify work</em></figcaption></figure>
+    <figure class="stamp" data-ring="1st Place · Masters' Union · Summer Skills Week · 2025 ·" data-ctr="1st"><svg viewBox="0 0 200 200"></svg><figcaption><b>1st Place, Summer Skills Week</b><span>Masters' Union · Jun 2025</span><em>First among all teams, for a team project and pitch</em></figcaption></figure>
+  </div>
+  <p class="creds-also"><b>Also</b> 3rd Place, Summer Startup Week, Masters' Union, Jun 2025 <i>·</i> Introduction to Blockchain Technologies, INSEAD, Aug 2025</p>
+</section>
+
+<div class="match" aria-hidden="true" data-to="08" data-title="The founder"></div>
+<!-- ============ THE FOUNDER ============ -->
+<section class="sec founder sheet" id="founder" data-sheet="08" data-sheet-title="The founder" data-scale="1 : 12">
+  <div class="f-pin">
+    <figure class="f-portrait" aria-label="The drawing desk">
+      <svg class="f-desk site-svg" role="img" aria-label="An isometric drawing of my desk: a plan wall with seven products pinned up, a monitor showing this site in code, a laptop with the same page designed, an open sketchbook, a model of the Oblune building, a set square, a lamp, a test phone, a mug, and a bin of drafts"></svg>
+      <figcaption class="f-cap"><b>Fig. 02</b> My desk. Every project starts here, on paper first.</figcaption>
+    </figure>
+    <div class="f-text">
+      <p class="f-kicker"><span class="rule"></span><span>08 · About me</span></p>
+      <h2 class="f-name" aria-label="Bharat Khanna"><span class="tx" data-lines="Bharat|Khanna"></span></h2>
+      <p class="f-role">Designer and engineer. Oblune is my one-person studio.</p>
+      <p class="f-bio">I design and build digital products end to end: websites, apps, dashboards and the back-end tools behind them, and, where it genuinely helps, the AI inside them. I started designing interfaces at thirteen, built game systems for a GTA V roleplay server, and have taken my own app from idea to the App Store. You work with me directly, from the first sketch to the thing that ships.</p>
+      <dl class="f-facts">
+        <div><dt>Designing since</dt><dd>Age 13</dd></div>
+        <div><dt>Based in</dt><dd>New Delhi, working remotely</dd></div>
+        <div><dt>Recognition</dt><dd>USAII Global AI Hackathon finalist, 2026</dd></div>
+        <div><dt>Clients</dt><dd>Forbaxy, OSSE, Viraj Mahajan, Mahatta Home Stay</dd></div>
+      </dl>
+      <a class="link" href="#studio">Everything I offer <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="match" aria-hidden="true" data-to="09" data-title="Studio"></div>
+<!-- ============ STUDIO ============ -->
+<section class="sec studio sheet" id="studio" data-sheet="09" data-sheet-title="Studio" data-scale="1 : 1">
+  <header class="sec-head">
+    <span class="rule"></span>
+    <p class="sec-no">09</p>
+    <h2 class="sec-title" aria-label="The studio"><span class="tx" data-lines="The studio"></span></h2>
+    <span class="guide g-cap"></span><span class="guide g-base"></span>
+    <p class="sec-meta">Independent</p>
+  </header>
+  <p class="statement" aria-label="I design what people touch, and build the systems underneath it."><span class="tx" data-lines="I design what|people touch, and build|the systems underneath it."></span></p>
+  <div class="sx">
+    <div class="sx-pin">
+      <figure class="sx-draw"></figure>
+      <aside class="sx-side">
+        <h3 class="sx-h">Everything I offer</h3>
+        <p class="sx-lead">One person, the whole job. Hire me for one of these or all of them.</p>
+        <ul class="sx-offer">
+          <li><b>01</b><div><h4>UI/UX and product design</h4><p>Research, user flows, interfaces, design systems and clickable prototypes.</p></div></li>
+          <li><b>02</b><div><h4>Websites and e-commerce</h4><p>Bespoke sites, web apps and Shopify storefronts, designed and coded from scratch.</p></div></li>
+          <li><b>03</b><div><h4>Mobile apps</h4><p>iOS and Android apps, from the first screen to the store.</p></div></li>
+          <li><b>04</b><div><h4>Dashboards and internal tools</h4><p>The screens a team uses every day, and the admin behind them.</p></div></li>
+          <li><b>05</b><div><h4>Back ends and APIs</h4><p>Databases, auth, integrations and the systems that hold it all up.</p></div></li>
+          <li><b>06</b><div><h4>AI integration</h4><p>Agents, automation and AI features added to the systems you already run.</p></div></li>
+        </ul>
+        <p class="sx-tk">Tools I build with</p>
+        <ul class="sx-tools">
+          <li>Figma</li><li>Next.js</li><li>React</li><li>TypeScript</li><li>Flutter</li><li>Node</li><li>Python</li><li>FastAPI</li><li>Supabase</li><li>PostgreSQL</li><li>Shopify</li><li>Liquid</li><li>Framer</li><li>Three.js</li><li>GSAP</li><li>OpenRouter</li><li>Whisper</li><li>Resend</li><li>FiveM</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="match" aria-hidden="true" data-to="10" data-title="Contact"></div>
+<!-- ============ CONTACT ============ -->
+<section class="sec contact sheet" id="contact" data-board data-sheet="10" data-sheet-title="Contact" data-scale="1 : 1">
+  <header class="sec-head">
+    <span class="rule"></span>
+    <p class="sec-no">10</p>
+    <p class="sec-meta">Start a project</p>
+  </header>
+  <h2 class="contact-title" aria-label="Let's draw something."><span class="tx" data-lines="Let's draw|something."></span></h2>
+  <canvas class="board" aria-hidden="true"></canvas>
+  <p class="board-hint" aria-hidden="true"><span>Move to draw</span><span class="board-xy">x 0000 · y 0000</span></p>
+  <div class="brief">
+    <form class="brief-form" novalidate data-endpoint="/api/contact">
+      <h3 class="brief-h">Tell me about the project</h3>
+      <p class="brief-sub">Five fields, two minutes. I read every one myself.</p>
+      <div class="bf-row">
+        <label class="bf"><span class="bf-l">Your name</span><input name="name" type="text" autocomplete="name" required placeholder="Ada Lovelace"><em class="bf-err" aria-live="polite"></em></label>
+        <label class="bf"><span class="bf-l">Email</span><input name="email" type="email" autocomplete="email" required placeholder="ada@company.com"><em class="bf-err" aria-live="polite"></em></label>
+      </div>
+      <label class="bf"><span class="bf-l">Company or project <i>optional</i></span><input name="company" type="text" autocomplete="organization" placeholder="Where this is for"></label>
+      <fieldset class="bf bf-set">
+        <legend class="bf-l">What do you need? <i>pick any</i></legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="need" value="Website"><span>Website</span></label>
+          <label class="chip"><input type="checkbox" name="need" value="App"><span>App</span></label>
+          <label class="chip"><input type="checkbox" name="need" value="Dashboard or internal tool"><span>Dashboard or internal tool</span></label>
+          <label class="chip"><input type="checkbox" name="need" value="AI in an existing system"><span>AI in an existing system</span></label>
+          <label class="chip"><input type="checkbox" name="need" value="Design only"><span>Design only</span></label>
+          <label class="chip"><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="bf bf-set">
+        <legend class="bf-l">When?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="when" value="As soon as possible"><span>As soon as possible</span></label>
+          <label class="chip"><input type="radio" name="when" value="In 1 to 3 months"><span>In 1 to 3 months</span></label>
+          <label class="chip"><input type="radio" name="when" value="Later this year"><span>Later this year</span></label>
+          <label class="chip"><input type="radio" name="when" value="Just exploring"><span>Just exploring</span></label>
+        </div>
+      </fieldset>
+      <label class="bf"><span class="bf-l">What are you building, and what is in the way?</span><textarea name="message" rows="4" required placeholder="A few lines is plenty. Links welcome."></textarea><em class="bf-err" aria-live="polite"></em></label>
+      <label class="bf-hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <div class="bf-foot">
+        <button class="btn bf-send" type="submit"><span>Send the brief</span><i aria-hidden="true">→</i></button>
+        <p class="bf-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <aside class="brief-side">
+      <p class="bs-k">What happens next</p>
+      <ol class="bs-steps">
+        <li><b>01</b><span>You send the brief.</span></li>
+        <li><b>02</b><span>I reply, usually with questions, and we set up a call.</span></li>
+        <li><b>03</b><span>I draw it first. You see it before anything gets built.</span></li>
+      </ol>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span class="rule"></span>
+    <dl class="foot-tb">
+      <div><dt>Project</dt><dd>Oblune Studio</dd></div>
+      <div><dt>Drawing</dt><dd>Home</dd></div>
+      <div><dt>Revision</dt><dd>v2.0</dd></div>
+      <div><dt>Mark</dt><dd>© 2026 Oblune</dd></div>
+    </dl>
+  </footer>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

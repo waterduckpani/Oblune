@@ -10,3 +10,10 @@ public/_stage/
 
 # brainstorm mockups
 .superpowers/
+
+# tool caches
+.impeccable/hook.cache.json
+.impeccable/live/
+
+# vercel
+.vercel

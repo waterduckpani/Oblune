@@ -1,0 +1,6 @@
+{
+  "name": "oblune-site",
+  "private": true,
+  "type": "module",
+  "description": "Oblune v2: static site + one Vercel function (api/contact.js)"
+}
