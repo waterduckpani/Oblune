@@ -53,7 +53,7 @@ export const DECALS = {
     // lock
     rr(g, W / 2 - 74 * k, c - 4 * k, 9 * k, 8 * k, 1.5 * k); g.fillStyle = ink; g.fill();
     g.beginPath(); g.arc(W / 2 - 69.5 * k, c - 4 * k, 3 * k, Math.PI, 0); g.strokeStyle = ink; g.lineWidth = 1.4 * k; g.stroke();
-    text(g, 'oblune.studio', W / 2 - 60 * k, c + .5 * k, 12 * k, ink, { mono: true, w: 500 });
+    text(g, 'oblunestudio.com', W / 2 - 60 * k, c + .5 * k, 12 * k, ink, { mono: true, w: 500 });
     text(g, '/', W / 2 + 50 * k, c + .5 * k, 12 * k, mix(P.paper, ink, .45), { mono: true });
   },
   nav: (label) => (g, W, H, P) => text(g, label, W / 2, H / 2 + H * .04, H * .62, P.ink, { mono: true, w: 500, align: 'center', upper: true }),
