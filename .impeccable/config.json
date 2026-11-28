@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-11-28T05:30:33.108Z",
         "reason": "Claude's judgment: traced SVG titles use a hard-stop solid-colour linearGradient as the fill-sweep mask; text ends solid ink"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "v2/index.html"
+        ],
+        "createdAt": "2026-11-28T16:17:10.526Z",
+        "reason": "Claude's judgment: the flagged divs are the footer title-block cells (.foot-tb div + div); computed in Chrome they have a 1px left border with 16px padding-left at desktop and no border on mobile; the static cascade misreads the div + div override"
       }
     ]
   }
