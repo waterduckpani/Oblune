@@ -94,6 +94,13 @@ export function runIntro({ gsap, flat, onEnter }) {
     const c = src.cloneNode(true);
     c.removeAttribute('data-intro'); c.querySelectorAll('[data-intro]').forEach(n => n.removeAttribute('data-intro'));
     c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
+    c.querySelectorAll('.sr').forEach(n => n.remove());   // the hidden heading text lives on the real page only
+    // the copy is a picture of the page, not part of its outline: no second <h1> while the intro runs
+    c.querySelectorAll('h1, h2, h3, h4').forEach(h => {
+      const d = document.createElement('div');
+      for (const a of h.attributes) d.setAttribute(a.name, a.value);
+      d.append(...h.childNodes); h.replaceWith(d);
+    });
     c.querySelectorAll('[id]').forEach(n => {
       const id = n.id, nid = `in-${id}`; n.id = nid;
       c.querySelectorAll(`[fill="url(#${id})"]`).forEach(m => m.setAttribute('fill', `url(#${nid})`));
@@ -200,10 +207,12 @@ export function runIntro({ gsap, flat, onEnter }) {
     const vw = innerWidth, vh = innerHeight;
     const k = .036, ar = VW / VH;
     // as large as fits: the screen keeps the viewport's proportions
-    W = NARROW ? Math.min(vw * .92, (vh * .74) * ar / (1 - 2 * k) + 0) : Math.min(vw * .66, vh * .74 * ar);
+    // narrow: the tablet stands upright, so its near edge grows in perspective; keep it
+    // small enough that the near edge and the dimension line on the left both stay on screen
+    W = NARROW ? Math.min(vw * .72, (vh * .7) * ar / (1 - 2 * k)) : Math.min(vw * .66, vh * .74 * ar);
     b = W * k; SW = W - 2 * b; q = SW / VW; SH = VH * q; H = SH + 2 * b;
     if (H > vh * .82) { const f = vh * .82 / H; W *= f; b = W * k; SW = W - 2 * b; q = SW / VW; SH = VH * q; H = SH + 2 * b; }
-    Lx = (vw - W) / 2; Ty = (vh - H) / 2 - vh * .015;
+    Lx = (vw - W) / 2 + (NARROW ? 12 : 0); Ty = (vh - H) / 2 - vh * (NARROW ? .035 : .015);
     Object.assign(tab.style, { width: `${W}px`, height: `${H}px`, left: `${Lx}px`, top: `${Ty}px` });
     tab.style.setProperty('--r', `${W * .034}px`); tab.style.setProperty('--t', `${Math.max(6, W * .011)}px`);
     Object.assign(screen.style, { left: `${b}px`, top: `${b}px`, width: `${SW}px`, height: `${SH}px` });
@@ -221,6 +230,7 @@ export function runIntro({ gsap, flat, onEnter }) {
     tlTw.textContent = '280.6'; tlTw.setAttribute('x', f2(W / 2)); tlTw.setAttribute('y', dy - 8);
     tlTh.textContent = (280.6 * H / W).toFixed(1); tlTh.setAttribute('x', dx - 10); tlTh.setAttribute('y', f2(H / 2)); tlTh.setAttribute('transform', `rotate(-90 ${dx - 10} ${f2(H / 2)})`);
     tlFig.setAttribute('x', 0); tlFig.setAttribute('y', f2(H + 34));
+    if (NARROW) tlFig.textContent = 'Fig. 00 · The tablet';
     E = [b + SW / 2, b + SH / 2];
     PX = vw / 2; PY = vh * (NARROW ? .46 : .3); D = Math.max(NARROW ? 1100 : 1500, vw * 1.4);
     stageEl.style.perspective = `${D}px`; stageEl.style.perspectiveOrigin = `${PX}px ${PY}px`;
@@ -319,7 +329,7 @@ export function runIntro({ gsap, flat, onEnter }) {
 
   // the tablet arrives, is traced, takes its fill; the screen wakes on a blank page
   tl.set(TP, { op: 1 }, 0);
-  tl.to(TP, { tilt: NARROW ? 26 : 38, rz: NARROW ? -3 : -6, s: 1, duration: 1.4, ease: 'power3.out' }, 0);
+  tl.to(TP, { tilt: NARROW ? 22 : 38, rz: NARROW ? -2.5 : -6, s: 1, duration: 1.4, ease: 'power3.out' }, 0);
   const trace = (n, d, pos) => tl.fromTo(n, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: 'power2.inOut' }, pos);
   trace(tlBody, .8, .05); trace(tlScr, .6, .28); trace([tlCam, tlBtn], .3, .55); trace(tlDim, .5, .45);
   tl.fromTo([tlTw, tlTh, tlFig], { opacity: 0 }, { opacity: 1, duration: .3, stagger: .05 }, .6);

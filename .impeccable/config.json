@@ -19,7 +19,7 @@
           "v2/index.html"
         ],
         "createdAt": "2026-11-28T05:30:33.108Z",
-        "reason": "Claude's judgment: traced SVG titles use a hard-stop solid-colour linearGradient as the fill-sweep mask; text ends solid ink"
+        "reason": "Claude triage: the gradients are fill wipes, not decorative colour (main.js makeTrace and .cons): two stops of the same ink colour with a hard edge move across to fill the traced headings while scrolling; the finished text is solid ink"
       },
       {
         "rule": "cramped-padding",

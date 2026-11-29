@@ -49,14 +49,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.oblunestudio.com"
         }
       ],
-      "destination": "https://oblunestudio.com/:path*",
+      "destination": "https://oblunestudio.com/$1",
       "permanent": true
     }
   ]

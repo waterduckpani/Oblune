@@ -214,8 +214,8 @@ export function buildStudio({ ScrollTrigger, reduced, small }) {
   // numbered notes on the drawing
   const NOTE = [
     [222, FY[0] - 120, 'The first desk'], [196, FY[1] - 40, 'Pin-up wall'], [548, FY[1] - 122, 'Drafting board'],
-    [200, FY[2] - 90, 'Bench: design + code'], [548, FY[2] - 110, 'The back end'], [384, FY[3] - 118, 'Where people meet the AI'],
-    [RISER + 18, FY[2] - 70, 'AI, threaded through'], [930, FY[1] - 36, 'One stair, every floor'], [sun + 52, RY - 34, 'Crescent skylight'],
+    [200, FY[2] - 90, 'Bench: design + code'], [548, FY[2] - 110, 'The back end'], [384, FY[3] - 118, 'Where people use the AI'],
+    [RISER + 18, FY[2] - 70, 'AI, wired through'], [930, FY[1] - 36, 'One stair, every floor'], [sun + 52, RY - 34, 'Crescent skylight'],
   ];
   // keynotes: a number on the drawing, the words in a key underneath
   const notes = NOTE.map(([x, y, s], k) => {

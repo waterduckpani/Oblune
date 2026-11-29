@@ -20,6 +20,8 @@ root.classList.add('js');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 860px)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
+// pinned, full-height sections need the height to hold their content: phones, and short landscape screens, scroll them instead
+const unpinned = small || matchMedia('(max-height: 560px)').matches;
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const range = (p, a, b) => clamp((p - a) / (b - a));
@@ -48,6 +50,7 @@ const mouse = { x: 0, y: 0 };
 if (!coarse) addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
 /* ---------- smooth scroll ---------- */
+ScrollTrigger.config({ ignoreMobileResize: true });   // phone bars sliding are not a relayout
 let lenis = null;
 if (!reduced && window.Lenis) {
   lenis = new window.Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: .9 });
@@ -104,7 +107,8 @@ function buildStage() {
   const pin = document.querySelector('.build-pin');
   const canvas = document.getElementById('gl');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+  // phones are 3x screens: draw at their full density (a phone at 3x is fewer pixels than a desktop at 2x)
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 3 : 2));
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -201,7 +205,7 @@ function buildStage() {
   const hemi = new THREE.HemisphereLight(col('sky'), col('ground'), 0);
   const sun = new THREE.DirectionalLight(col('sun'), 0);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 1, far: 400 });
   sun.shadow.bias = -.0006; sun.shadow.normalBias = .04; sun.shadow.radius = 3;
   sun.target.position.set(0, 0, 0);
@@ -316,7 +320,7 @@ function buildStage() {
   ['Work', 'About', 'Contact'].forEach((s, i) => decal(COMP[2 + i], yTop(COMP[2 + i]), DECALS.nav(s)));
   decal(COMP[5], yTop(COMP[5]), DECALS.head('Drawn, then'));
   decal(COMP[6], yTop(COMP[6]), DECALS.head('built.'));
-  ['I design interfaces, AI experiences and', 'bespoke software, then build them', 'properly. Every project, drawn first.'].forEach((s, i) => decal(COMP[7 + i], yTop(COMP[7 + i]), DECALS.para(s), { ppu: 70 }));
+  ['I design websites, apps and AI', 'features, then build them myself.', 'Every project is drawn first.'].forEach((s, i) => decal(COMP[7 + i], yTop(COMP[7 + i]), DECALS.para(s), { ppu: 70 }));
   decal(COMP[10], yTop(COMP[10]), DECALS.btn2);
   decal(COMP[11], yTop(COMP[11]), DECALS.sechead);
   for (let i = 0; i < 8; i++) {
@@ -703,7 +707,65 @@ function buildStage() {
   const toScreen = vec => { vec.project(cam); return [(vec.x * .5 + .5) * Wd, (-vec.y * .5 + .5) * Hd]; };
 
   let Wd = 1, Hd = 1;
-  function resize() { Wd = pin.clientWidth; Hd = pin.clientHeight; renderer.setSize(Wd, Hd, false); dirty = true; }
+  /* phones and tablets: the drawing is fitted into the free band between the words, measured
+     from the real layout (nav above / the hero's word block below, then the big word above /
+     the act panel below), so nothing is ever drawn under text. Wide screens keep the composed framing. */
+  let FIT = false, PORT = false, coW = 0, padX = 20;
+  const BAND = { hero: [0, 0, 1, 1], acts: [0, 0, 1, 1] };   // [left, top, right, bottom] in pin px
+  const giantEl = pin.querySelector('.giant'), actsEl = pin.querySelector('.acts');
+  const heroSide = pin.querySelector('.hero-side'), heroTitle = pin.querySelector('.hero-title');
+  function measure() {
+    FIT = Wd < 1180 || Wd / Hd < 1;
+    PORT = Wd / Hd < 1 && Wd <= 1100;
+    pin.classList.toggle('is-fit', FIT);
+    const pad = padX = parseFloat(getComputedStyle(giantEl).left) || 20;
+    const navB = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 76;
+    // the pin is as tall as the screen with the browser bars hidden; the words stand on the part that shows
+    const vis = Math.min(Hd, innerHeight);
+    const gB = giantEl.offsetTop + Math.max(...[...giantEl.children].map(e => e.offsetHeight));
+    const aT = actsEl.offsetTop - Math.max(...acts.map(e => e.offsetHeight));
+    const aR = actsEl.offsetLeft + actsEl.offsetWidth;
+    const hT = Math.min(heroSide.offsetTop, heroTitle.offsetTop);        // top of the hero's word block
+    const sR = heroSide.offsetLeft + heroSide.offsetWidth;
+    coW = Math.max(...coEls.map(e => e.offsetWidth));
+    if (PORT) {
+      // room above the page for its "1 440 px" dimension
+      BAND.hero = [14, navB + 34, Wd - 14, hT - 20];
+      BAND.acts = [14, gB + 18, Wd - 14, aT - 18];
+    } else {
+      // landscape: the words hold the left column; the drawing takes the right, and only drops
+      // below the big word / stops above the headline where those actually reach across
+      const gR = giantEl.offsetLeft + Math.max(...[...giantEl.children].map(e => e.offsetWidth));
+      const tR = heroTitle.offsetLeft + heroTitle.offsetWidth;
+      const hl = sR + 28, al = aR + 28;
+      BAND.hero = [hl, navB + 24, Wd - pad, tR > hl ? heroTitle.offsetTop - 12 : vis - 20];
+      BAND.acts = [al, gR > al ? gB + 14 : navB, Wd - pad, vis - 20];
+    }
+  }
+  function resize() { Wd = pin.clientWidth; Hd = pin.clientHeight; renderer.setSize(Wd, Hd, false); measure(); dirty = true; }
+  // the words around the drawing settle late (web fonts, traced type sizing itself): re-measure whenever any of them changes size
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { measure(); dirty = true; }); [heroSide, heroTitle, ...giantEl.children, ...acts].forEach(e => ro.observe(e)); }
+  document.fonts?.ready.then(() => { measure(); dirty = true; });
+  // what the fitted framing keeps in view: the page itself, from its footings to the parts set on it,
+  // and (while it stands) the crane's mast head, so the crane never climbs into the big word
+  const FITPTS = [];
+  for (const x of [X0 - 3, X1 + 3]) for (const z of [Z0 - 3, Z1 + 3]) for (const y of [0, top + 7]) FITPTS.push(new THREE.Vector3(x, y, z));
+  const EXTRA = [], exA = new THREE.Vector3(), exB = new THREE.Vector3();
+  const camR = new THREE.Vector3(), camU = new THREE.Vector3(), dv = new THREE.Vector3();
+  function fitCam(band) {
+    cam.updateMatrixWorld();
+    camR.setFromMatrixColumn(cam.matrixWorld, 0); camU.setFromMatrixColumn(cam.matrixWorld, 1);
+    let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+    for (const P of FITPTS.concat(EXTRA)) {
+      dv.subVectors(P, cam.position);
+      const u = dv.dot(camR), w = dv.dot(camU);
+      u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, w); v1 = Math.max(v1, w);
+    }
+    const [l, t, r, b] = band;
+    const k = Math.min(Math.max(40, r - l) / (u1 - u0), Math.max(40, b - t) / (v1 - v0));   // px per world unit
+    const left = (u0 + u1) / 2 - (l + r) / 2 / k, topW = (v0 + v1) / 2 + (t + b) / 2 / k;
+    cam.left = left; cam.right = left + Wd / k; cam.top = topW; cam.bottom = topW - Hd / k;
+  }
 
   /* ---- state ---- */
   const intro = { cons: reduced ? 1 : 0, plan: reduced ? 1 : 0, dim: reduced ? 1 : 0, anno: reduced ? 1 : 0 };
@@ -954,9 +1016,19 @@ function buildStage() {
     let H = lerp(112, 142, tilt);
     H = lerp(H, 120, live) + (small ? 0 : dH);
     if (aspect < 1) H = Math.max(H, (small ? lerp(110, 150, tilt) : 100) / aspect);
-    const fx = small ? lerp(.5, .45, tilt) : lerp(lerp(.64, .6, tilt), .54, live), fy = small ? lerp(.5, .42, tilt) : lerp(lerp(.5, .62, tilt), .56, live);
+    const fx = small ? lerp(.5, .45, tilt) : lerp(lerp(.64, .6, tilt), .54, live), fy = small ? lerp(.5, .42, tilt) : lerp(lerp(.46, .62, tilt), .56, live);
     const Wv = H * aspect;
     cam.left = -fx * Wv; cam.right = (1 - fx) * Wv; cam.top = fy * H; cam.bottom = -(1 - fy) * H;
+    if (FIT) {
+      // the band slides from the hero's gap to the acts' gap as the camera tilts
+      const hb = BAND.hero, ab = BAND.acts, room = 0;
+      EXTRA.length = 0;
+      if (crane.visible) {
+        EXTRA.push(exA.set(CX, Hcr + 3.4, CZ));
+        if (jib.visible) { crane.updateMatrixWorld(true); EXTRA.push(jib.localToWorld(exB.set(-CJ, 2.6, 0))); }
+      }
+      fitCam([lerp(hb[0], ab[0], tilt), lerp(hb[1], ab[1], tilt), lerp(hb[2], ab[2], tilt) - room, lerp(hb[3], ab[3], tilt)]);
+    }
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
 
@@ -974,7 +1046,7 @@ function buildStage() {
     /* product labels: a numbered tag on each tile, the names listed to the right of the page */
     const pts = coEls.map((_, i) => { const [x0, z0, x1] = TILE(i); return toScreen(v3.set((x0 + x1) / 2, top + 1.45, z0 + 3.5)); });
     const edge = Math.max(toScreen(v3.set(X1, top, Z1))[0], toScreen(v3.set(X1, top, Z0))[0]);
-    const lx = Math.min(Wd - 300, Math.max(edge, ...pts.map(q2 => q2[0])) + (small ? 18 : 48));
+    const lx = FIT ? Wd - coW - padX : Math.min(Wd - 300, Math.max(edge, ...pts.map(q2 => q2[0])) + (small ? 18 : 48));
     const gap = small ? 34 : 46, block = gap * coEls.length;
     const y0 = clamp((pts[0][1] + pts[pts.length - 1][1]) / 2 - block / 2, 70, Hd - block - 40);
     coEls.forEach((el, i) => {
@@ -1072,6 +1144,7 @@ function buildStage() {
     // the intro's tablet draws exactly these lines, then grows until they coincide
     flat() {
       mx = my = 0;
+      measure();                                      // the words have just been traced: fit the drawing to their final size
       const a0 = intro.anno; intro.anno = 1;          // places the dimension labels too
       apply(0, performance.now() / 1000);
       intro.anno = a0;
@@ -1205,7 +1278,7 @@ function ready() {
 let traceN = 0;
 const traces = new Map();
 function makeTrace(el) {
-  const lines = el.dataset.lines.split('|').map(t => t.toUpperCase());
+  const lines = ((small && el.dataset.linesSm) || el.dataset.lines).split('|').map(t => t.toUpperCase());
   const svg = document.createElementNS(NS, 'svg');
   svg.classList.add('trace'); svg.setAttribute('aria-hidden', 'true');
   const FS = 100, D = 1500;
@@ -1423,7 +1496,7 @@ function construct() {
   /* studio: the statement is traced line by line; facts are ruled */
   const stTr = traces.get(document.querySelector('.statement .tx'));
   scrubIn(document.querySelector('.statement'), t => stTr.set(t), { to: .25 });
-  buildStudio({ ScrollTrigger, reduced, small });
+  buildStudio({ ScrollTrigger, reduced, small: unpinned });
 
   /* contact: the last drawing */
   const ctTr = traces.get(document.querySelector('.contact-title .tx'));
@@ -1448,18 +1521,18 @@ function construct() {
   const P2 = p3 => isoProj(p3);
   // name, brief, kind, what the three notes point at, platform, stack, role, status, model, when
   const WORK = [
-    ['Mull', 'Split money with the people you live, travel and eat with, and settle it over UPI. Taken from idea to a live App Store release as a one-person team.', 'iOS app · Fintech', ['Who owes what', 'Your share, worked out', 'Settled over UPI'], 'iOS · mullapp.in', 'Flutter · Supabase', 'Founder: design and development', 'Completed', 'mull', '2026'],
+    ['Mull', 'Split costs with flatmates, friends and travel groups, then settle up over UPI. I took it from an idea to the App Store on my own.', 'iOS app · Fintech', ['Who owes what', 'Your share, worked out', 'Settled over UPI'], 'iOS · mullapp.in', 'Flutter · Supabase', 'Founder: design and development', 'Completed', 'mull', '2026'],
     ['Forbaxy', 'The website and outpatient queue system for Forbaxy, a hospital in Jaipur: QR check-in, doctors calling patients from their phones, and a waiting-room screen.', 'Client · Healthcare', ['Patients check in by QR', 'The live queue screen', 'The hospital’s website'], 'Web · Phone · Waiting-room TV', 'Next.js · PostgreSQL · Node', 'Design and development', 'In progress', 'forbaxy', '2026'],
-    ['Article', 'An automated AI news publication. It pulls from dozens of trusted sources and rewrites each story into plain English every day, with no human in the loop. Live at articlenews.co.', 'Website · AI', ['Today’s edition', 'Headlines in plain English', 'Written with no editor'], 'Web · Daily newsletter', 'Next.js · Supabase · Resend', 'Founder: built end to end', 'Completed', 'article', '2026'],
-    ['OSSE', 'Men’s skincare built for hard water, particulate air and the load of the Indian city. A custom Shopify storefront with a live AQI and water-hardness ticker.', 'Client · E-commerce', ['Skincare for city water and air', 'The AQI and water ticker', 'The custom storefront'], 'Shopify', 'Shopify theme · Liquid · JS', 'Design and development', 'In progress', 'osse', '2026'],
-    ['Haqdar', 'A voice-first AI assistant that matches Indian families to the welfare schemes they are entitled to, from one voice note. Finalist, USAII Global AI Hackathon 2026.', 'Telegram · AI', ['One voice note in', 'Transcribed and understood', 'The schemes they are owed'], 'Telegram', 'Python · Whisper · FastAPI · Supabase', 'Own product', 'In progress', 'haqdar', '2026'],
-    ['Viraj Mahajan', 'Luxury menswear crafted in India. I led their Shopify storefront end to end, from structure and user flows to custom components, visual execution and launch.', 'Client · E-commerce', ['The Shopify storefront', 'Luxury menswear, made in India', 'Custom shopping flows'], 'Shopify', 'Shopify · Liquid · custom components', 'UX, design and development', 'Completed', 'viraj', 'Dec 2025 – Apr 2026'],
-    ['Power & Policy', 'A daily briefing on the world economy and the balance of power: “the world economy, explained before breakfast”, with an IB Economics and History lens. Built with a friend.', 'Website · Newsletter', ['Today’s briefing, story by story', 'The global economy', 'Explained before breakfast'], 'Web · Email · powerpolicy.in', 'Front end and back end, built by me', 'Co-founder: front end and back end', 'Live', 'powerpolicy', '2026'],
+    ['Article', 'A news site that runs itself. Every day it pulls stories from dozens of trusted sources and rewrites them in plain English, with no editor. Live at articlenews.co.', 'Website · AI', ['Today’s edition', 'Headlines in plain English', 'Written with no editor'], 'Web · Daily newsletter', 'Next.js · Supabase · Resend', 'Founder: built end to end', 'Completed', 'article', '2026'],
+    ['OSSE', 'Men’s skincare for the hard water and polluted air of Indian cities. I built their custom Shopify storefront, with a live AQI and water-hardness ticker.', 'Client · E-commerce', ['Skincare for city water and air', 'The AQI and water ticker', 'The custom storefront'], 'Shopify', 'Shopify theme · Liquid · JS', 'Design and development', 'In progress', 'osse', '2026'],
+    ['Haqdar', 'Send it one voice note and it tells an Indian family which welfare schemes they qualify for. It runs on Telegram. Finalist at the USAII Global AI Hackathon 2026.', 'Telegram · AI', ['One voice note in', 'Transcribed and understood', 'The schemes they are owed'], 'Telegram', 'Python · Whisper · FastAPI · Supabase', 'Own product', 'In progress', 'haqdar', '2026'],
+    ['Viraj Mahajan', 'A luxury menswear label made in India. I ran their Shopify storefront from the first plan to launch: structure, user flows, custom components and the visual design.', 'Client · E-commerce', ['The Shopify storefront', 'Luxury menswear, made in India', 'Custom shopping flows'], 'Shopify', 'Shopify · Liquid · custom components', 'UX, design and development', 'Completed', 'viraj', 'Dec 2025 – Apr 2026'],
+    ['Power & Policy', 'A daily briefing on the world economy and geopolitics, written with an IB Economics and History lens. Its tagline is “the world economy, explained before breakfast”. I built it with a friend.', 'Website · Newsletter', ['Today’s briefing, story by story', 'The global economy', 'Explained before breakfast'], 'Web · Email · powerpolicy.in', 'Front end and back end, built by me', 'Co-founder: front end and back end', 'Live', 'powerpolicy', '2026'],
     ['Mahatta Home Stay', 'The website for a family homestay in Raj Bagh, Srinagar, whose story began with a photography shop in 1915.', 'Client · Hospitality', ['The homestay in Srinagar', 'Rooms, booked online', 'A family story since 1915'], 'Web', 'Framer', 'Design and build', 'In progress', 'mahatta', '2026'],
-    ['Alfard', 'An open-source AI agent runtime that runs on your own machine. Before anything irreversible happens, it stops and asks you.', 'CLI · AI agents', ['The agent at work', 'It stops here for your yes', 'Runs on your own machine'], 'CLI · Telegram · Discord · Slack', 'Python · PyPI', 'Own product', 'Completed', 'alfard', '2026'],
-    ['Bite', 'A swipe-based news reader that learns what you actually care about. Every swipe teaches the feed.', 'iOS app · News', ['Swipe a story away', 'The feed', 'Learns what you like'], 'iOS', 'Flutter · Supabase · pgvector', 'Own product', 'In progress', 'bite', '2026'],
-    ['Stocky', 'Learn investing through lessons, minigames and quizzes, all built around a real stock in real time.', 'Web app · Education', ['A real stock, live', 'Bite-size lessons', 'Quizzes and minigames'], 'Web', 'Next.js · FastAPI · yfinance', 'Own product', 'In progress', 'stocky', '2026'],
-    ['Vortex RP', 'Game development. I was a developer on Vortex RP, a GTA V roleplay server on FiveM.', 'Game dev · GTA V', ['The game, in roleplay', 'Server scripts and systems', 'The live server'], 'GTA V · FiveM', 'FiveM server scripts', 'Developer', 'Completed', 'vortex', '2024 – 25'],
+    ['Alfard', 'An open-source AI agent that runs on your own computer. Before it does anything it can’t undo, it stops and asks you.', 'CLI · AI agents', ['The agent at work', 'It stops here for your yes', 'Runs on your own machine'], 'CLI · Telegram · Discord · Slack', 'Python · PyPI', 'Own product', 'Completed', 'alfard', '2026'],
+    ['Bite', 'A news reader you swipe through. The feed learns what you like from every swipe.', 'iOS app · News', ['Swipe a story away', 'The feed', 'Learns what you like'], 'iOS', 'Flutter · Supabase · pgvector', 'Own product', 'In progress', 'bite', '2026'],
+    ['Stocky', 'Learn investing through short lessons, minigames and quizzes, all based on one real stock, live.', 'Web app · Education', ['A real stock, live', 'Bite-size lessons', 'Quizzes and minigames'], 'Web', 'Next.js · FastAPI · yfinance', 'Own product', 'In progress', 'stocky', '2026'],
+    ['Vortex RP', 'I was one of the developers on Vortex RP, a GTA V roleplay server on FiveM, writing server scripts and game systems.', 'Game dev · GTA V', ['The game, in roleplay', 'Server scripts and systems', 'The live server'], 'GTA V · FiveM', 'FiveM server scripts', 'Developer', 'Completed', 'vortex', '2024 – 25'],
   ];
   const siteEl = document.querySelector('.site'), siteSvg = document.querySelector('.site-svg');
   const card = document.querySelector('.site-card');
@@ -1469,7 +1542,9 @@ function construct() {
   const hint = document.querySelector('.site-hint');
   // three to a row, laid on the iso diagonals so the rows sit square on screen
   const A = 10.7, B = 17.5;
-  const lots = WORK.map((w, i) => ({ w, i, col: i % 3, row: Math.floor(i / 3) }));
+  // narrow phones: two to a row, so each drawing is big enough to read
+  const PER = matchMedia('(max-width: 560px)').matches ? 2 : 3;
+  const lots = WORK.map((w, i) => ({ w, i, col: i % PER, row: Math.floor(i / PER) }));
   lots.forEach(l => { l.ox = l.col * A + l.row * B; l.oy = -l.col * A + l.row * B; });
   const ground = [];
   // each project on its plinth, painted far to near; the notes go on a layer above them all
@@ -1495,7 +1570,13 @@ function construct() {
     const tag = mk('g', { class: 'tag' }, lift);
     mk('path', { d: `M${tx} ${ty - .5}L${tx} ${ty - 2.6}L${tx + 1} ${ty - 2.6}` }, tag);
     const n = mk('text', { x: tx + 1.4, y: ty - 2.25, class: 'tn' }, tag); n.textContent = String(l.i + 1).padStart(2, '0');
-    const t = mk('text', { x: tx + 3.4, y: ty - 2.25, class: 'tt' }, tag); t.textContent = l.w[0];
+    const t = mk('text', { x: tx + 3.4, y: ty - 2.25, class: 'tt' }, tag);
+    const nm = l.w[0], cut = nm.lastIndexOf(' ', Math.ceil(nm.length / 2) + 2);
+    if (PER === 2 && nm.length > 9 && cut > 0) {
+      // narrow: long names take two lines, so they don't run past the drawing
+      const a = mk('tspan', { x: tx + 3.4, dy: '-1.2em' }, t); a.textContent = nm.slice(0, cut);
+      const b2 = mk('tspan', { x: tx + 3.4, dy: '1.2em' }, t); b2.textContent = nm.slice(cut + 1);
+    } else t.textContent = nm;
     const st = mk('text', { x: tx + 3.4, y: ty - .95, class: `ts ${l.w[7] === 'In progress' ? 'is-wip' : 'is-done'}` }, tag); st.textContent = l.w[7];
     Object.assign(l, { g, paths, box, off, tag, ann });
   });
@@ -1510,9 +1591,18 @@ function construct() {
     const vb = siteSvg.viewBox.baseVal, k = siteSvg.getBoundingClientRect().width / vb.width || 10;
     siteSvg.style.setProperty('--sw', (1.05 / k).toFixed(4));
     siteSvg.style.strokeWidth = (1.05 / k).toFixed(4);
-    siteSvg.style.fontSize = (11 / k).toFixed(3) + 'px';
+    siteSvg.style.fontSize = ((PER === 2 ? 10 : 11) / k).toFixed(3) + 'px';
   };
-  sizeSite(); addEventListener('resize', sizeSite);
+  // the names are type at a fixed screen size, so their extent depends on the scale: frame the
+  // drawing round the models and their labels together (twice, as the scale settles)
+  const fitSite = () => {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    lots.forEach(l => { const b = l.g.getBBox(); x0 = Math.min(x0, b.x + l.off[0]); y0 = Math.min(y0, b.y + l.off[1]); x1 = Math.max(x1, b.x + b.width + l.off[0]); y1 = Math.max(y1, b.y + b.height + l.off[1]); });
+    if (!Number.isFinite(x0) || x1 - x0 < 1) return;
+    siteSvg.setAttribute('viewBox', `${(x0 - .4).toFixed(2)} ${(y0 - .4).toFixed(2)} ${(x1 - x0 + .8).toFixed(2)} ${(y1 - y0 + .8).toFixed(2)}`);
+  };
+  const layoutSite = () => { sizeSite(); fitSite(); sizeSite(); fitSite(); sizeSite(); };
+  layoutSite(); addEventListener('resize', layoutSite); document.fonts?.ready.then(layoutSite);
   let activeW = -1, built = 0, touched = false;
   function showWork(i) {
     if (i === activeW) return;
@@ -1532,7 +1622,14 @@ function construct() {
     l.g.addEventListener('pointerenter', pick);
     l.g.addEventListener('focus', pick);
     const choose = () => { const r = l.g.getBoundingClientRect(); snd.tap((r.left + r.width / 2) / innerWidth * 2 - 1); snd.tileNote(i % 7); };
-    l.g.addEventListener('click', () => { pick(); choose(); });
+    l.g.addEventListener('click', () => {
+      pick(); choose();
+      // one column: the card sits under the drawings, so bring its first lines into view
+      if (matchMedia('(max-width: 860px)').matches) {
+        const r = card.getBoundingClientRect();
+        if (r.top > innerHeight * .72) { const y = scrollY + r.top - innerHeight * .4; lenis ? lenis.scrollTo(y, { duration: 1 }) : scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' }); }
+      }
+    });
     l.g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showWork(i); choose(); } });
   });
   card.querySelector('.sc-prev').addEventListener('click', () => { touched = true; showWork((activeW + lots.length - 1) % lots.length); snd.tap(.3); snd.tileNote(activeW % 7); });
@@ -1636,7 +1733,7 @@ function construct() {
     paintDesk(u);
     if (u > 0 && u < .7) snd.follow(paintDesk, 'pencil', u, { gain: .35, ref: .5 });
   }
-  if (!small) {
+  if (!unpinned) {
     ScrollTrigger.create({ trigger: fSec, start: 'top 45%', end: 'bottom bottom', onUpdate: st => paintFounder(st.progress), onRefresh: st => paintFounder(st.progress) });
     paintFounder(0);
   } else {
@@ -1738,8 +1835,13 @@ function construct() {
   lenis ? lenis.on('scroll', onScroll) : addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  let rt = 0;
+  let rt = 0, lastW = innerWidth, lastH = innerHeight;
   addEventListener('resize', () => {
+    // a phone's browser bars sliding in or out only changes the height a little: the stage
+    // re-measures itself; a full relayout here would make the page jump under the thumb
+    const barsOnly = coarse && innerWidth === lastW && Math.abs(innerHeight - lastH) < 160;
+    lastW = innerWidth; lastH = innerHeight;
+    if (barsOnly) { stage?.touch(); return; }
     clearTimeout(rt);
     rt = setTimeout(() => {
       traces.forEach(t => t.layout());
