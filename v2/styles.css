@@ -188,7 +188,8 @@ p, h1, h2, h3, h4, figure { margin: 0; }
 .btn::before { content: ''; position: absolute; inset: 0; background: var(--ink); transform: translateY(101%); transition: transform .55s var(--ease); z-index: -1; }
 .btn:hover { color: var(--paper); }
 .btn:hover::before { transform: none; }
-.btn i { font-style: normal; }
+.btn i, .link i { font-style: normal; }
+.btn:focus-visible, .link:focus-visible { outline: 1px dashed var(--ink); outline-offset: 4px; }
 
 /* traced type: glyph outlines are drawn, then the fill sweeps in */
 .tx { display: block; }
@@ -396,6 +397,11 @@ html.js.is-ready [data-intro] { opacity: 1; }
 .sc-st.is-done { color: var(--ink); }
 .sc-when { color: var(--ink-2); }
 .sc-brief { margin-top: var(--s-4); max-width: 44ch; font-size: var(--t-lead); line-height: var(--lh-copy); color: var(--ink); }
+/* where the project lives: one button, then text links */
+.sc-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-5); }
+.sc-cta[hidden] { display: none; }
+.sc-cta .sc-go { min-height: 44px; padding: var(--s-3) var(--s-5); gap: var(--s-3); }
+.sc-cta .link { margin-top: 0; }
 .sc-k { margin-top: var(--s-5); color: var(--ink-2); }
 .sc-notes { margin-top: var(--s-3); display: grid; gap: var(--s-2); }
 .sc-notes li { display: flex; align-items: center; gap: var(--s-3); font-size: 14px; }

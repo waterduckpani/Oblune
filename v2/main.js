@@ -1538,6 +1538,10 @@ function construct() {
   const card = document.querySelector('.site-card');
   const scNo = card.querySelector('.sc-no b'), scLot = card.querySelector('.sc-lot'), scName = card.querySelector('.sc-name .cons');
   const scBrief = card.querySelector('.sc-brief'), scNotes = card.querySelector('.sc-notes');
+  const scCta = card.querySelector('.sc-cta');
+  // where each project lives: the first link is the card's button, the rest are text links
+  const LINKS = {"Mull": [["Visit mullapp.in", "https://mullapp.in"], ["Source on GitHub", "https://github.com/waterduckpani/Mull"]], "Article": [["Read articlenews.co", "https://www.articlenews.co"], ["Source on GitHub", "https://github.com/waterduckpani/Article"]], "Viraj Mahajan": [["Visit virajmahajan.co", "https://virajmahajan.co"]], "Power & Policy": [["Read powerpolicy.in", "https://powerpolicy.in"]], "Alfard": [["Source on GitHub", "https://github.com/waterduckpani/alfard"], ["Install from PyPI", "https://pypi.org/project/alfard/"]], "Haqdar": [["Source on GitHub", "https://github.com/waterduckpani/haqdar"]], "Bite": [["Source on GitHub", "https://github.com/waterduckpani/Bite"]], "Stocky": [["Source on GitHub", "https://github.com/waterduckpani/stocky"]]};
+
   const spec = { plat: card.querySelector('.sp-plat'), stack: card.querySelector('.sp-stack'), role: card.querySelector('.sp-role'), h: card.querySelector('.sp-h') };
   const hint = document.querySelector('.site-hint');
   // three to a row, laid on the iso diagonals so the rows sit square on screen
@@ -1612,10 +1616,13 @@ function construct() {
     scNo.textContent = String(i + 1).padStart(2, '0');
     scLot.innerHTML = `${w[2]} <i class="sc-st ${w[7] === 'In progress' ? 'is-wip' : 'is-done'}">${w[7]}</i> <span class="sc-when">${w[9]}</span>`;
     scName.textContent = w[0]; scBrief.textContent = w[1];
+    const links = LINKS[w[0]] || [];
+    scCta.hidden = !links.length;
+    scCta.innerHTML = links.map(([t, u], k) => `<a class="${k ? 'link' : 'btn sc-go'}" href="${u}" target="_blank" rel="noopener" aria-label="${w[0]}: ${t} (opens in a new tab)"><span>${t}</span><i aria-hidden="true">↗</i></a>`).join('');
     scNotes.innerHTML = w[3].map((t, k) => `<li><b>${k + 1}</b>${t}</li>`).join('');
     spec.plat.textContent = w[4]; spec.stack.textContent = w[5]; spec.role.textContent = w[6]; spec.h.textContent = w[2].split(' · ')[0];
     gsap.fromTo(scName, { '--s': 0, '--f': 0 }, { '--s': 1, '--f': 1, duration: .9, ease: 'power2.inOut', overwrite: true });
-    gsap.fromTo([scBrief, ...scNotes.children, ...card.querySelectorAll('.sc-spec > div')], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .5, delay: .15, stagger: .04, ease: 'power3.out', overwrite: true });
+    gsap.fromTo([scBrief, scCta, ...scNotes.children, ...card.querySelectorAll('.sc-spec > div')], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .5, delay: .15, stagger: .04, ease: 'power3.out', overwrite: true });
   }
   lots.forEach((l, i) => {
     const pick = () => { if (!touched) { touched = true; activeW = -1; } showWork(i); };
