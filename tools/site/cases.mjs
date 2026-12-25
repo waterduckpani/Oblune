@@ -1,4 +1,4 @@
-/* What is on each project's page. The sentences are Bharat's own (docs/content/about-2026-12-16.txt): they are kept as written, and
+/* What is on each project's page. The sentences are Bharat's own (content.mjs): they are kept as written, and
    tools/build.mjs says so if one goes missing. Added here: the facts, the short line under each picture, and what each tool did, only where the
    project's own code or README says it.
      sum    one line about it (when missing: the line in js/glass/work.js)      facts  [name, value]      cover  what the first picture shows

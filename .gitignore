@@ -1,23 +1,14 @@
 node_modules/
-dist/
-.astro/
 .DS_Store
-.env*
-public/_stage/
-
-# browser-tool snapshots
-.playwright-mcp/
-
-# brainstorm mockups
-.superpowers/
-
-# tool caches
-.impeccable/hook.cache.json
-.impeccable/live/
-
-# vercel
 .vercel
-v2/.impeccable/
 
-# secrets (the OpenRouter key for the About terminal, local only)
+# secrets
+.env*
 keyy
+
+# tools on one machine
+.agents/
+.claude/
+.impeccable/
+.playwright-mcp/
+.superpowers/

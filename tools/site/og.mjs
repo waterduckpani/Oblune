@@ -7,7 +7,7 @@ import { mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { ORDER } from '../../site/js/glass/work.js';
 import { SITE } from './shell.mjs';
-const { chromium } = createRequire(new URL('../../tests/home/', import.meta.url))('playwright'), at = `http://127.0.0.1:${process.argv[2] || 5292}`, out = new URL('assets/og/', SITE).pathname;
+const { chromium } = createRequire(new URL('../', import.meta.url))('playwright'), at = `http://127.0.0.1:${process.argv[2] || 5292}`, out = new URL('assets/og/', SITE).pathname;
 const kit = homedir() + '/Library/Caches/ms-playwright/', own = existsSync(kit) ? readdirSync(kit).filter(d => /^chromium-\d+$/.test(d)).sort().map(d => `${kit}${d}/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`).filter(existsSync).pop() : undefined;
 mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ executablePath: own, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });

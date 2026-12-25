@@ -1,5 +1,0 @@
-# not used by the live page (sound is off, head.js is not imported)
-sound/
-head.js
-.env*
-.impeccable/

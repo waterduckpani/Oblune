@@ -1,0 +1,14 @@
+{
+  "name": "oblune-tools",
+  "private": true,
+  "type": "module",
+  "description": "Only tools/site/og.mjs needs this: it takes the share pictures in a browser.",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "build": "node build.mjs",
+    "share-pictures": "node site/og.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

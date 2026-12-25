@@ -1,5 +1,5 @@
-/* The words about the projects: Bharat's own copy, from docs/content/about-2026-12-16.txt. Used by tools/build.mjs only.
-   (It was set from that document by the old tools/os-content.mjs, now in archive/site-2026-12/tools.) */
+/* The words about the projects and how the work is done: Bharat's own copy. Used by tools/build.mjs, which checks that every sentence
+   of a project is still on its page. */
 export const DOCS = {
  "forbaxy": {
   "title": "Forbaxy",
