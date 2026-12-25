@@ -1,0 +1,2 @@
+# the site is deployed from site/, never from here. should anyone run a deploy from this folder by mistake, nothing goes up
+*

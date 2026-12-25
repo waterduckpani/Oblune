@@ -1,0 +1,6 @@
+{
+  "name": "oblune-site",
+  "private": true,
+  "type": "module",
+  "description": "Static site, written by tools/build.mjs; api/contact.js is the Vercel function that mails the brief."
+}

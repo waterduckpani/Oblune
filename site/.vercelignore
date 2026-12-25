@@ -1,0 +1,11 @@
+# never uploaded: secrets first
+keyy
+.env
+.env.*
+**/keyy
+**/.env
+**/.env.*
+
+.DS_Store
+.impeccable/
+*.log

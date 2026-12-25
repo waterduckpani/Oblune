@@ -18,3 +18,6 @@ public/_stage/
 # vercel
 .vercel
 v2/.impeccable/
+
+# secrets (the OpenRouter key for the About terminal, local only)
+keyy

@@ -1,0 +1,106 @@
+/* The home. Everything on it is lettering on one sheet of glass; base.css has the type, the bar and the things you press. */
+html{background:#dcebf6}
+body.home{background:none}
+#glass{position:fixed;inset:0;width:100vw;height:100lvh;z-index:-1;background:#d6e7f4}
+main{position:relative}
+.stick{position:sticky;top:0;height:100svh;overflow:clip}
+.lab{font-size:var(--t-lead);line-height:1.3;font-weight:500;letter-spacing:-.012em}
+.home section,.home footer{padding-inline:var(--m)}
+/* letters cut through the frost are drawn by the glass; the text itself stays here to be read, copied and searched */
+.cuts [data-cut]{color:transparent}.cuts [data-cut]::selection{background:rgb(47 111 224/.35);color:transparent}.cuts .mark img{opacity:0}
+/* on a phone the page moves under your thumb faster than any canvas can follow, so there the letters are the browser's own */
+.plain [data-cut]{color:var(--on)}.cuts.plain [data-read] span{opacity:.24;transition:opacity .35s}.cuts.plain [data-read] span.on{opacity:1}
+.plain .mark img{opacity:.94;transition:filter .4s}[data-tone=dark].plain .mark img{filter:brightness(0) invert(1)}
+/* where words pass under the bar, the top of the sheet frosts over, so the two never read as one */
+.home::before{content:"";position:fixed;inset:0 0 auto;height:calc(var(--bar) + 30px);z-index:9;pointer-events:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 56%,transparent);mask:linear-gradient(#000 56%,transparent);background:rgb(228 239 248/.70);opacity:0;transition:opacity .3s,background-color .4s}[data-tone=dark] .home::before{background:rgb(9 17 34/.46)}
+:is(.home[data-under],:root:not(.cuts)[data-at=work] .home):not(:has(.top.away))::before{opacity:1}
+
+/* hello */
+.hello{position:relative;height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(28px,4.6vh,52px)}
+/* until the glass is there the page looks the way the glass will: the first line soft under the mist */
+.js:not(.ready):not(.nogl) .hello h1{color:rgb(11 23 48/.34);filter:blur(4px);animation:clear .8s 5s forwards}.js:not(.ready):not(.nogl) .hello :is(.h-l,.ask){opacity:0;animation:clear .8s 5s forwards}@keyframes clear{to{opacity:1;filter:none;color:var(--on)}}
+.hello h1{width:min(49vw,8.4em);font-size:clamp(52px,min(7.5vw,14.2vh),148px);text-wrap:initial;margin-left:-.045em}
+.h-l{width:min(33vw,24em);text-wrap:balance;margin-top:clamp(20px,3.6vh,40px)}
+.ask{margin-top:clamp(36px,8.4vh,92px);display:flex;align-items:baseline;gap:clamp(20px,2.2vw,40px);font-size:17px}.ask p{color:var(--on2)}.ask ul{display:flex;gap:clamp(18px,1.9vw,34px)}
+.ask .ln,.names .ln,.svc .ln,.e-n .ln{padding:8px 0;--under:6px}
+
+/* the sentence */
+.line{height:320svh}.line .stick{display:flex;align-items:center}
+.wipe{font-size:clamp(34px,min(5vw,9vh),96px);line-height:1.08;letter-spacing:-.042em;font-weight:500;width:min(66vw,13.6em)}
+
+/* the work */
+.work{height:var(--len,700vh)}.work .stick{margin-inline:calc(var(--m)*-1)}
+.cuts .proj{position:absolute;left:var(--m);top:50%;width:min(31.5vw,560px);visibility:hidden;opacity:0;will-change:transform,opacity}
+.cuts .p-shot{display:none}
+.proj .k{font-size:17px;color:var(--on2)}
+.proj h2{font-size:clamp(44px,min(5.6vw,10.6vh),112px);line-height:.98;font-weight:500;letter-spacing:-.045em;margin:.18em 0 .30em -.045em;text-wrap:balance}
+.proj .l{font-size:clamp(17px,1.24vw,21px);line-height:1.5;text-wrap:pretty}
+.proj .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:clamp(22px,3.4vh,36px)}
+.slot{position:absolute;right:calc(var(--m) + 4.6vw);top:50%;width:min(50vw,calc((100svh - 250px)*1.6));aspect-ratio:1.6;transform:translateY(-50%);border-radius:5px}.slot:focus-visible{outline-offset:8px}
+.names{position:absolute;left:var(--m);right:var(--m);bottom:clamp(20px,3.6vh,40px)}.names ul{display:flex;justify-content:space-between;gap:12px;font-size:clamp(14px,1.06vw,17px)}
+.names ul{position:relative}.names .run{list-style:none;bottom:6px;right:auto;width:100%}.names .ln[aria-current]::after{transform:scaleX(0)}
+.names .ln{opacity:.72;transition:opacity .3s}.names .ln:hover,.names .ln[aria-current]{opacity:1}
+.board-shot{position:fixed;z-index:3;object-fit:cover;object-position:50% 0;border-radius:5px;view-transition-name:cover}
+
+/* what I do */
+.services{padding-top:clamp(120px,24vh,260px);padding-bottom:clamp(90px,18vh,200px)}
+.svcs{margin-top:clamp(28px,5vh,56px);width:max(570px,min(42vw,760px))}
+.svc{position:relative;padding:clamp(26px,4.6vh,50px) 0;border-top:1px solid var(--on-line);transition:opacity .5s}.svc::before{content:"";position:absolute;left:0;right:0;top:-1.5px;height:2px;background:var(--on);transform:scaleX(0);transform-origin:100% 50%;transition:transform .9s var(--out)}.svc.on::before{transform:none;transform-origin:0 50%}.svc:last-child{border-bottom:1px solid var(--on-line)}
+.svc p{max-width:29em;text-wrap:pretty;margin-top:14px;font-size:18px;color:var(--on2)}.svc ul{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:12px;font-size:17px}
+.cuts .svc{opacity:.42}.cuts .svc.on,.cuts .svc:hover,.cuts .svc:focus-within{opacity:1}
+
+/* the studio */
+.duo{height:165svh}.duo .stick{display:flex;align-items:flex-end;justify-content:center;padding-bottom:clamp(34px,7.5vh,84px)}
+.duo h2{text-align:center;width:min(12em,100%);font-size:clamp(46px,min(7vw,12.6vh),138px)}
+.about{padding:clamp(80px,16vh,180px) 0 clamp(100px,22vh,240px);width:min(46vw,760px)}
+.about .big{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.032em;font-weight:500}.about p{text-wrap:balance}.about p+p{margin-top:clamp(24px,4vh,44px);font-size:19px;max-width:30em}
+
+/* how I work */
+.how{padding-top:clamp(60px,12vh,140px);padding-bottom:12vh}.how ol{width:min(44vw,700px)}
+.pat{min-height:62svh;display:flex;flex-direction:column;justify-content:center;transition:opacity .5s}.pat h3{font-size:clamp(28px,3.1vw,54px);line-height:1.06;letter-spacing:-.032em;font-weight:500;text-wrap:balance}.pat p{text-wrap:pretty;margin-top:18px;font-size:18px;max-width:33em;color:var(--on2)}
+.cuts .pat{opacity:.22}.cuts .pat.on{opacity:1}
+
+/* start a project: the questions are lettered on the glass, the lines are where you write */
+.start{min-height:118svh;padding-top:clamp(120px,19vh,210px);padding-bottom:16vh}
+.start h2{font-size:clamp(46px,min(6vw,11vh),118px);width:min(56vw,8em);margin-left:-.045em}.s-p{margin-top:22px;font-size:19px;max-width:24em;color:var(--on2)}
+.brief{width:min(52vw,860px);margin-top:clamp(36px,6.4vh,72px)}.brief form{display:grid;gap:clamp(28px,4.4vh,44px)}
+.brief legend,.fld>span{display:block;font-size:17px;font-weight:500;margin-bottom:8px}
+.picks{display:flex;flex-wrap:wrap;gap:4px clamp(22px,2.4vw,40px);margin-left:-2px}.pick{position:relative;cursor:pointer;font-size:clamp(20px,1.6vw,26px);letter-spacing:-.015em}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{position:relative;display:block;padding:8px 2px;color:var(--on2);transition:color .3s}.pick:hover span,.pick input:checked+span{color:var(--on)}
+.pick svg{position:absolute;left:-16px;top:-3px;width:calc(100% + 32px);height:calc(100% + 6px);overflow:visible;pointer-events:none}.pick path{fill:none;stroke:var(--blue2);stroke-width:2.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:900 1800;stroke-dashoffset:906;opacity:0;transition:opacity .2s,stroke-dashoffset 0s .2s}.pick input:checked+span path{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.3,.5,.5,1)}
+.pick input:focus-visible+span{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+.fld{position:relative;display:block}.fld input,.fld textarea{display:block;width:100%;font:400 clamp(20px,1.6vw,26px)/1.35 Switzer,sans-serif;letter-spacing:-.015em;color:var(--on);background:none;border:0;border-radius:0;padding:8px 0 12px;resize:none;caret-color:var(--blue2);outline:0;overflow:hidden}.fld ::placeholder{color:#4e5d74;opacity:1}
+.fld i{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--on);opacity:.42}.fld i::after{content:"";position:absolute;inset:-1px 0 0;height:2px;background:var(--blue2);transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--out)}
+.fld:hover i{opacity:.7}.fld :focus~i{opacity:1}.fld :focus~i::after{transform:none;transform-origin:0 50%}.fld [aria-invalid=true]~i{opacity:1}.fld [aria-invalid=true]~i::after{background:#c3271b;transform:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}.hp{position:absolute;left:-9999px}
+.brief .acts{display:flex;align-items:center;gap:22px;margin-top:4px}.bf-s{font-size:17px}.busy{opacity:.75}
+.brief-done{display:none;max-width:12em}.brief-done b{font-weight:500}.brief-done.in{display:block}.sent :is(h2,.s-p,.brief){display:none}
+.fld{transition:margin-bottom .35s var(--out)}.fld:has(.why){margin-bottom:18px}.why{position:absolute;left:0;top:100%;margin-top:8px;font-size:17px;line-height:1.3;color:#a3200f}
+
+/* the end: the name of the studio, clear through the mist */
+.end{position:relative;min-height:112svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(20px,3vh,34px)}
+.e-t{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--g);margin-bottom:clamp(40px,9vh,110px)}.e-t .t-lead{width:min(40vw,25em)}.e-n ul{display:grid;font-size:19px;text-align:left}.e-n .ln{padding:5px 0;--under:3px}
+.mark img{width:100%;height:auto}.e-b{display:flex;justify-content:space-between;margin-top:clamp(18px,3vh,32px);font-size:16px}
+.delhi{font-variant-numeric:tabular-nums}
+
+/* without the live glass (no graphics card, or less motion asked for) it is a page like any other */
+html:not(.js) #glass,.nogl #glass{background:url(/assets/person/still.webp) 60% 0/cover}
+html:not(.cuts) .slot,html:not(.cuts) .names{display:none}html:not(.cuts) :is(.line,.duo,.work){height:auto}html:not(.cuts) .stick{position:relative;height:auto;overflow:visible;margin-inline:0}
+html:not(.cuts) .line .stick,html:not(.cuts) .duo .stick{padding-block:18vh}@media (min-width:761px) and (min-aspect-ratio:1/1){html:not(.cuts) .duo .stick{justify-content:flex-start}html:not(.cuts) .duo h2{text-align:left}}
+html:not(.cuts) .proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:6vw;align-content:center;padding:8vh 0}html:not(.cuts) .p-shot{grid-column:2;grid-row:1/6}.p-shot img{border-radius:5px}
+html:not(.cuts) .proj .acts{align-self:start}
+
+@media (max-width:1120px){:root:not([data-tone=dark]) .home{--on2:#273349}.svc ul{max-width:440px}.h-l{width:40vw}.svcs{width:570px}.about{width:50vw}.how ol{width:56vw}.brief{width:min(66vw,760px)}}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  :root:not([data-tone=dark]) .home{--on2:#273349}
+  .hello{padding-top:calc(var(--bar) + 6svh);justify-content:flex-start;padding-bottom:20px}.hello h1{width:auto;font-size:clamp(50px,15.4vw,92px)}.h-l{width:auto;max-width:21em;margin-top:18px;font-size:18px}
+  .ask{margin-top:auto;display:block}.ask p{margin-bottom:2px;font-size:16px}.ask ul{flex-wrap:wrap;gap:0 20px}
+  .line{height:260svh}.line .stick{align-items:flex-start;padding-top:16svh}.wipe{width:auto;font-size:clamp(33px,9.6vw,64px)}
+  .slot{right:auto;left:calc(var(--m) + 26px);top:calc(var(--bar) + 3svh);transform:none;width:calc(100vw - var(--m)*2 - 52px)}
+  .cuts .proj{top:calc(var(--bar) + 7svh + (100vw - var(--m)*2 - 52px)*.625);width:auto;right:var(--m)}.proj h2{font-size:clamp(40px,11.6vw,84px)}.proj .k,.proj .l{font-size:17px}
+  .names{right:0;bottom:12px}.names ul{justify-content:flex-start;gap:22px;overflow-x:auto;scrollbar-width:none;padding-right:var(--m);font-size:16px}
+  .svcs,.about,.how ol,.brief,.start h2{width:auto}.pat{min-height:70svh;justify-content:flex-start}.how .lab{margin-bottom:34px}.duo{height:150svh}.duo h2{font-size:clamp(46px,14vw,90px)}
+  .two{grid-template-columns:1fr;gap:28px}.fld textarea{min-height:calc(2.7em + 20px)}.e-t{flex-direction:column;gap:32px}.e-t .t-lead{width:auto}.e-b{font-size:15px}
+  html:not(.cuts) .proj{grid-template-columns:1fr}html:not(.cuts) .p-shot{grid-column:1;grid-row:auto;margin-bottom:20px}}
+@media (max-width:380px){.ask ul{gap:0 15px}.e-b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.svc,.pat{opacity:1!important}}

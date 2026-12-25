@@ -1,0 +1,105 @@
+/* Every page of the site starts here: the type, the grid, the bar at the top, the menu, the things you press, and how one page
+   becomes the next.   --ink is print on the pale page.   --on is lettering on the glass: it turns white when the room is dark. */
+@font-face{font-family:Switzer;font-weight:400;font-display:swap;src:url(../assets/fonts/switzer-400.woff2) format('woff2')}
+@font-face{font-family:Switzer;font-weight:500;font-display:swap;src:url(../assets/fonts/switzer-500.woff2) format('woff2')}
+@font-face{font-family:Switzer;font-weight:600;font-display:swap;src:url(../assets/fonts/switzer-600.woff2) format('woff2')}
+@view-transition{navigation:auto}
+:root{
+  --pale:#e9f0f7;--ink:#0b1730;--ink2:#3a475c;--blue:#2f6fe0;--blue2:#1f5bd0;--line:rgb(11 23 48/.16);
+  --on:var(--ink);--on2:var(--ink2);--on-line:var(--line);--btn:var(--ink);--btn-t:#fff;
+  --m:clamp(20px,3.2vw,64px);--g:24px;--bar:88px;
+  --t-display:clamp(56px,7.3vw,132px);--t-h2:clamp(34px,4.4vw,76px);--t-h3:clamp(22px,1.75vw,28px);--t-lead:clamp(20px,1.75vw,28px);--t-body:17px;--t-nav:16px;--t-small:14px;
+  --out:cubic-bezier(.22,1,.36,1)}
+:root[data-tone=dark]{--on:#fff;--on2:rgb(255 255 255/.86);--on-line:rgb(255 255 255/.3);--btn:#fff;--btn-t:var(--ink)}
+
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:var(--bar)}
+body{margin:0;background:var(--pale);color:var(--on);font:400 var(--t-body)/1.55 Switzer,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dt,dd,figure,fieldset,legend{margin:0;padding:0;border:0;font:inherit}ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}img,canvas{display:block}img{max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:3px}[tabindex="-1"]:focus-visible{outline:0}
+::selection{background:var(--blue2);color:#fff}
+.skip{position:fixed;left:var(--m);top:-80px;z-index:30;padding:12px 18px;background:var(--ink);color:#fff;border-radius:4px}.skip:focus{top:16px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);padding-inline:var(--m)}
+
+/* ---- type ---- */
+.t-display{font-size:var(--t-display);line-height:.94;letter-spacing:-.045em;font-weight:500;text-wrap:balance}
+.t-h2{font-size:var(--t-h2);line-height:1;letter-spacing:-.035em;font-weight:500;text-wrap:balance}
+.t-h3{font-size:var(--t-h3);line-height:1.18;letter-spacing:-.02em;font-weight:500;text-wrap:balance}
+.t-lead{font-size:var(--t-lead);line-height:1.35;letter-spacing:-.012em;text-wrap:pretty}
+.t-body{font-size:var(--t-body);line-height:1.55;text-wrap:pretty}
+.t-small{font-size:var(--t-small);line-height:1.45}
+
+/* ---- a link: its line is drawn in from the left when you arrive and leaves to the right when you go ---- */
+.ln{position:relative;display:inline-block;font-weight:500;line-height:1.5;white-space:nowrap}
+.ln::after{content:"";position:absolute;left:0;right:0;bottom:var(--under,0px);height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s var(--out)}
+.ln[aria-current]::after,.ln.rest::after{transform:none;transform-origin:0 50%}
+@media (hover:hover){.ln:hover::after{transform:none;transform-origin:0 50%}
+  /* a line that is already there is drawn again */
+  .ln.rest:hover::after{animation:redraw .75s var(--out)}}
+@keyframes redraw{0%{transform:scaleX(1);transform-origin:100% 50%}42%{transform:scaleX(0);transform-origin:100% 50%}43%{transform:scaleX(0);transform-origin:0 50%}to{transform:scaleX(1);transform-origin:0 50%}}
+
+/* one line for a whole row of names. its two ends travel at their own pace, so it stretches on the way */
+@property --l{syntax:'<number>';inherits:false;initial-value:0}
+@property --r{syntax:'<number>';inherits:false;initial-value:0}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.run{position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;pointer-events:none;clip-path:inset(0 calc(100% - var(--r)*1px) 0 calc(var(--l)*1px))}
+.nav .run{bottom:4px;transition:--l .72s var(--out),--r .40s var(--out)}.nav .run.back{transition:--l .40s var(--out),--r .72s var(--out)}
+.has-run .ln::after{display:none}
+
+/* ---- the one solid thing: ink, and blue spreads through it from the spot you touch ---- */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:4px;background:var(--btn);color:var(--btn-t);font-size:17px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;}
+.btn{transition:background-color .4s,color .3s .12s,transform .35s var(--out),translate .5s var(--out)}.btn::before{content:"";position:absolute;left:var(--x,50%);top:var(--y,50%);z-index:-1;width:calc(200% + 60px);aspect-ratio:1;border-radius:50%;background:var(--blue2);transform:translate(-50%,-50%) scale(0);transition:transform .5s cubic-bezier(.4,0,.3,1)}
+@media (hover:hover){.btn:hover{color:#fff;transition:background-color .4s,color .12s,transform .35s var(--out),translate .18s linear}.btn:hover::before{transform:translate(-50%,-50%) scale(1);transition:transform .75s var(--out)}}
+.btn:active{transform:scale(.97);transition-duration:.09s;transition-delay:0s}.btn:focus-visible{outline-color:var(--on);outline-offset:4px;border-radius:4px}
+
+/* ---- the bar. the names in it start on the seventh column of the grid, evenly spaced; the button ends on the last ---- */
+.top{position:fixed;inset:0 0 auto;z-index:10;height:var(--bar);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:baseline;padding:0 var(--m);color:var(--on);view-transition-name:top;transition:transform .32s cubic-bezier(.3,.7,.2,1),background-color .3s,color .4s,box-shadow .35s}
+.top.away{transform:translateY(-101%)}.top:focus-within{transform:none}
+.top.solid{background:var(--pale);color:var(--ink);--on:var(--ink);--btn:var(--ink);--btn-t:#fff;box-shadow:0 1px 0 var(--line)}
+/* the strut puts the letters of the logo, the names and the button on one baseline */
+.top::before{content:"";grid-area:1/1;height:calc(var(--bar)/2 + 6px);width:0;display:inline-block}
+.logo{grid-area:1/1/2/4;justify-self:start;display:inline-grid;position:relative;top:1.25px;height:26px;width:110.5px}.logo img{grid-area:1/1;width:100%;height:100%;transition:opacity .4s}
+.logo .lt{opacity:0}[data-tone=dark] .top:not(.solid) .lt{opacity:1}[data-tone=dark] .top:not(.solid) .dk{opacity:0}
+.nav{position:relative;grid-area:1/7/2/13;display:flex;gap:clamp(28px,2.7vw,52px);align-items:baseline;font-size:var(--t-nav)}
+.nav .ln{--under:4px;padding:6px 0}.nav .btn{margin-left:auto;min-height:44px;padding:0 20px;font-size:var(--t-nav)}
+.menu-b{display:none;font-size:var(--t-nav);font-weight:500}
+@media (max-width:1120px){.nav{grid-area:1/5/2/13;justify-content:flex-end;gap:32px}.nav .btn{margin-left:0}}
+@media (max-width:760px){:root{--bar:72px;--g:16px}.nav{display:none}.logo{grid-area:1/1/2/7}.menu-b{display:block;grid-area:1/8/2/13;justify-self:end;padding:12px 14px;margin:-12px -14px -12px 0}.menu-b:focus-visible{outline-offset:-2px}}
+
+/* ---- the menu, on a phone: one pane, big names ---- */
+.menu{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--bar) + 16px) var(--m) max(28px,env(safe-area-inset-bottom));background:var(--pale);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;opacity:0;transition:opacity .3s}
+.menu.in{opacity:1}
+.menu a:not(.btn){display:block;padding:.1em 0;font-size:clamp(44px,14vw,76px);line-height:1.06;letter-spacing:-.045em;font-weight:500}.menu a[aria-current]{color:var(--blue2)}
+.menu .btn{margin-top:32px;width:100%;min-height:60px;font-size:19px;--btn:var(--ink);--btn-t:#fff}
+.menu li{opacity:0;transform:translateY(24px)}.menu.in li{opacity:1;transform:none;transition:opacity .5s calc(var(--i)*45ms + .06s),transform .8s calc(var(--i)*45ms + .06s) var(--out)}
+.menu-on{overflow:hidden}.menu-on .top{transform:none;background:none;box-shadow:none;color:var(--ink)}
+.menu-on .top .logo .dk{opacity:1!important}.menu-on .top .logo .lt{opacity:0!important}
+
+/* ---- how things arrive: out of the mist, the way a wiped pane clears. words line by line (wash.js), a picture in one sweep ---- */
+.js:not(.ready) [data-r]{opacity:0}
+body:not(.home) [data-r]{transition:--p var(--s,.95s) var(--d,0s) cubic-bezier(.35,.2,.35,1)}.js [data-r].in{--p:1}
+.pic{position:relative;overflow:hidden;border-radius:6px;background:rgb(11 23 48/.06)}.pic img{width:100%;height:auto}
+.js .pic[data-p] img{--p:0;transform:scale(1.035);-webkit-mask:linear-gradient(102deg,#000 calc(var(--p)*150% - 50%),rgb(0 0 0/0) calc(var(--p)*150%));mask:linear-gradient(102deg,#000 calc(var(--p)*150% - 50%),rgb(0 0 0/0) calc(var(--p)*150%))}
+.js .pic[data-p].in img{--p:1;transform:none;transition:--p var(--s,1.05s) cubic-bezier(.35,.1,.3,1),transform 1.9s var(--out)}.js .pic[data-p].done img{-webkit-mask:none;mask:none}
+
+/* ---- from one page to the next: the picture you chose travels, the rest crosses over behind it ---- */
+::view-transition{background:var(--pale)}
+::view-transition-old(root){animation-duration:.16s;animation-timing-function:ease-out;mix-blend-mode:normal}
+::view-transition-new(root){animation-duration:.42s;animation-delay:.1s;animation-timing-function:cubic-bezier(.2,.6,.3,1);mix-blend-mode:normal}
+::view-transition-group(title){z-index:2;animation-duration:.72s;animation-timing-function:var(--out)}
+::view-transition-old(title),::view-transition-new(title){width:auto;height:100%;object-fit:none;object-position:0 0;animation-duration:.24s}
+::view-transition-group(top){z-index:5;animation-duration:.34s}
+::view-transition-group(cover){animation-duration:.72s;animation-timing-function:var(--out);border-radius:6px;overflow:clip}
+::view-transition-old(cover),::view-transition-new(cover){height:100%;width:100%;object-fit:cover;object-position:50% 0;animation-duration:.4s}
+/* the facts wait until the name has landed. on a phone the name comes up in its place, so it never crosses the picture */
+::view-transition-group(facts){animation:none}::view-transition-old(facts){animation-duration:.14s}::view-transition-new(facts){animation:vt-in .42s .46s both}
+@keyframes vt-in{from{opacity:0}}
+@media (max-width:760px){::view-transition-group(title){animation:none}::view-transition-old(title){display:none}::view-transition-new(title){animation:vt-in .36s .40s both}}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *,::before,::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js [data-r],.menu li{opacity:1;transform:none}.js .pic[data-p] img{opacity:1;transform:none;-webkit-mask:none;mask:none}}
+@media (forced-colors:active){.btn{border:1px solid}}

@@ -1,0 +1,12 @@
+{
+  "name": "oblune-home-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-timeout=90000 *.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "pngjs": "^7.0.0"
+  }
+}

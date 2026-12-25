@@ -1,0 +1,56 @@
+[
+  {
+    "file": "globe-pick.webp",
+    "w": 1600,
+    "h": 1030,
+    "kind": "wide",
+    "shows": "Power & Policy globe with the countries in the briefing highlighted and Russia picked, showing its headline and a Read story link.",
+    "decision": "Power & Policy (powerpolicy.in) is a daily geopolitics briefing for IB Economics and History students",
+    "typeset": false
+  },
+  {
+    "file": "story-card.webp",
+    "w": 1600,
+    "h": 1084,
+    "kind": "wide",
+    "shows": "Power & Policy story card: a headline on US inflation, two key figures, a short summary, a Why it matters panel and an IB perspective toggle.",
+    "decision": "Power & Policy (powerpolicy.in) is a daily geopolitics briefing for IB Economics and History students",
+    "typeset": false
+  },
+  {
+    "file": "ib-perspective.webp",
+    "w": 780,
+    "h": 1688,
+    "kind": "phone",
+    "shows": "Power & Policy story on a phone with the IB perspective opened, explaining the rate rise as a chain of cause and effect.",
+    "decision": "Power & Policy (powerpolicy.in) is a daily geopolitics briefing for IB Economics and History students",
+    "typeset": false
+  },
+  {
+    "file": "thread.webp",
+    "w": 1600,
+    "h": 1000,
+    "kind": "wide",
+    "shows": "Power & Policy story thread, Where things stand: a timeline linking briefings on the US-China summit with short summaries.",
+    "decision": "Power & Policy (powerpolicy.in) is a daily geopolitics briefing for IB Economics and History students",
+    "typeset": false
+  },
+  {
+    "file": "home.webp",
+    "w": 780,
+    "h": 1688,
+    "kind": "phone",
+    "shows": "Power & Policy home page on a phone: the briefing of 10 December 2026, its summary, and a note of 4 stories and a 7 minute read.",
+    "decision": "Power & Policy (powerpolicy.in) is a daily geopolitics briefing for IB Economics and History students",
+    "typeset": false
+  },
+  {
+    "file": "cover.webp",
+    "w": 2240,
+    "h": 1400,
+    "kind": "wide",
+    "shows": "Power & Policy home page in its dark theme: the headline of the briefing beside a glowing green globe with the countries in the news highlighted.",
+    "decision": null,
+    "typeset": false
+  }
+]
