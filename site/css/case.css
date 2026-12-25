@@ -3,7 +3,7 @@
 .paper{position:relative;z-index:1;background:var(--pale);color:var(--ink);--on:var(--ink);--on2:var(--ink2);--on-line:var(--line);padding-bottom:clamp(72px,7vw,128px)}
 .paper>h1{padding:clamp(112px,15.2vh,168px) var(--m) clamp(30px,4.2vh,52px);margin-left:-.055em}
 .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);padding-inline:var(--m)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 
 /* the facts */
 .facts{view-transition-name:facts;grid-column:1/4;padding-right:clamp(0px,1vw,20px)}

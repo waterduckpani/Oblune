@@ -14,7 +14,8 @@ const W = {
 };
 export const ORDER = Object.keys(W);
 const COVER = new Set(['osse', 'alfard', 'article', 'power-policy']); // these have a newer picture, shared with their own page
-export const WORK = Object.fromEntries(ORDER.map((id, i) => [id, { id, i, ...W[id], lit: W[id].light.map(hex), shot: COVER.has(id) ? `/assets/case/${id}/cover.webp` : `/assets/glass/${id}.webp`, page: `/work/${id}`, next: ORDER[(i + 1) % ORDER.length] }]));
+export const WORK = Object.fromEntries(ORDER.map((id, i) => [id, { id, i, ...W[id], lit: W[id].light.map(hex), shot: COVER.has(id) ? `/assets/case/${id}/cover.webp` : `/assets/glass/${id}.webp`, small: `/assets/case/${id}/cover-s.webp`, page: `/work/${id}`, next: ORDER[(i + 1) % ORDER.length] }]));
+export const FILE = Object.fromEntries(ORDER.map(id => [WORK[id].shot, WORK[id].small])); // the same picture at 1000 px, for small screens
 // the light for the rest of the page
 export const LIGHT = { blue: ['#071d52', '#1f58c8', '#9cc6ff'].map(hex), night: ['#071026', '#1a345f', '#4570b2'].map(hex), dusk: ['#17173a', '#553f68', '#9a5236'].map(hex), dawn: ['#1e2a50', '#56547f', '#925a3f'].map(hex) };
 export const HOME = '/';

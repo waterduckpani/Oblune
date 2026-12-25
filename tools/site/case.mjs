@@ -3,7 +3,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { WORK, ORDER } from '../../site/js/glass/work.js';
 import { CASES } from './cases.mjs';
-import { head, header, menu, close, text, attr, esc, visit, ORIGIN, SITE } from './shell.mjs';
+import { head, header, menu, close, attr, esc, visit, SITE } from './shell.mjs';
+import { SEO, caseData } from './seo.mjs';
 
 /* the size of a webp, read from its first bytes */
 const sizes = new Map(), size = f => { if (sizes.has(f)) return sizes.get(f); const b = readFileSync(new URL(f, SITE)), k = b.toString('latin1', 12, 16); const s = k === 'VP8X' ? [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)] : k === 'VP8L' ? [1 + (b.readUInt32LE(21) & 0x3fff), 1 + ((b.readUInt32LE(21) >> 14) & 0x3fff)] : [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; sizes.set(f, s); return s; };
@@ -43,9 +44,9 @@ export function casePage(id) {
   return `<!doctype html>
 <html lang="en" data-tone="light">
 <head>
-${head({ title: `${w.name}, ${w.kicker} | Oblune`, desc: text(w.line), path: `/work/${id}`, css: ['/css/base.css', '/css/case.css'], js: ['/js/glass/case.js'], og: '/' + cover, theme: '#e9f0f7',
+${head({ ...SEO[id], type: 'article', alt: c.cover, path: `/work/${id}`, css: ['/css/base.css', '/css/case.css'], js: ['/js/glass/case.js'], og: '/' + cover, theme: '#e9f0f7',
     extra: `<link rel="preload" as="image" href="/${cover}"${has(small) ? ` imagesrcset="/${small} 1000w, /${cover} ${cw[0]}w" imagesizes="${S.wide}"` : ''} fetchpriority="high">\n`,
-    ld: { '@context': 'https://schema.org', '@type': 'CreativeWork', name: w.name, headline: w.kicker, description: text(w.line), url: `${ORIGIN}/work/${id}`, image: `${ORIGIN}/${cover}`, creator: { '@type': 'Organization', name: 'Oblune', url: ORIGIN + '/' }, ...(w.url ? { sameAs: w.url } : {}) } })}
+    ld: caseData(id, { name: w.name === 'Mahatta' ? 'Mahatta Homestay' : w.name, cover, since: '2026-12-25', links: c.links ? c.links.map(l => l[1]) : w.url ? [w.url] : [] }) })}
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/work/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/"},"eagerness":"moderate"}]}</script>
 ${BACK}
 </head>

@@ -31,7 +31,7 @@ main{position:relative}
 /* the work */
 .work{height:var(--len,700vh)}.work .stick{margin-inline:calc(var(--m)*-1)}
 .cuts .proj{position:absolute;left:var(--m);top:50%;width:min(31.5vw,560px);visibility:hidden;opacity:0;will-change:transform,opacity}
-.cuts .p-shot{display:none}
+.cuts .p-shot{display:none}@media (prefers-reduced-motion:no-preference){.js:not(.nogl):not(.ready) .p-shot{display:none}} /* while the glass may still come, nothing is fetched for the plain list */
 .proj .k{font-size:17px;color:var(--on2)}
 .proj h2{font-size:clamp(44px,min(5.6vw,10.6vh),112px);line-height:.98;font-weight:500;letter-spacing:-.045em;margin:.18em 0 .30em -.045em;text-wrap:balance}
 .proj .l{font-size:clamp(17px,1.24vw,21px);line-height:1.5;text-wrap:pretty}

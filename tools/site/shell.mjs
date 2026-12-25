@@ -8,14 +8,15 @@ export const visit = w => !w.url ? '' : /github/.test(w.url) ? 'Source on GitHub
 const list = v => [].concat(v || []);
 /* the picture shown when a page is shared: site/assets/og/<name>.jpg once tools/site/og.mjs has taken it, until then the one given */
 const shared = (path, fallback) => { const f = `assets/og/${path === '/' ? 'home' : path.split('/').pop()}.jpg`; return existsSync(new URL(f, SITE)) ? { src: '/' + f, w: 1200, h: 630 } : { src: fallback }; };
-export const head = ({ title, desc, path, css = '/css/base.css', js, og = '/assets/person/still.webp', ld, theme = '#d3eafb', extra = '', index = true }) => { const pic = shared(path, og); return `<meta charset="utf-8">
+export const head = ({ title, desc, path, css = '/css/base.css', js, og = '/assets/person/still.webp', ld, theme = '#d3eafb', extra = '', index = true, type = 'website', alt = '' }) => { const pic = shared(path, og); return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${attr(desc)}">
-${index ? `<link rel="canonical" href="${ORIGIN}${path}">` : '<meta name="robots" content="noindex">'}
+${index ? `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="${ORIGIN}${path}">` : '<meta name="robots" content="noindex">'}
 <meta name="theme-color" content="${theme}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Oblune"><meta property="og:locale" content="en_IN"><meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${attr(desc)}"><meta property="og:url" content="${ORIGIN}${path}"><meta property="og:image" content="${ORIGIN}${pic.src}">${pic.w ? `<meta property="og:image:width" content="${pic.w}"><meta property="og:image:height" content="${pic.h}">` : ''}<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="${type}"><meta property="og:site_name" content="Oblune"><meta property="og:locale" content="en_IN"><meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${attr(desc)}"><meta property="og:url" content="${ORIGIN}${path}"><meta property="og:image" content="${ORIGIN}${pic.src}">${pic.w ? `<meta property="og:image:width" content="${pic.w}"><meta property="og:image:height" content="${pic.h}">` : ''}${alt ? `<meta property="og:image:alt" content="${attr(alt)}">` : ''}<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/logo/icon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin>
 ${extra}${list(css).map(h => `<link rel="stylesheet" href="${h}">`).join('')}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>

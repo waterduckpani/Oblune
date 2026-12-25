@@ -3,7 +3,7 @@
 import { makeBody } from './body.js';
 import { makeGlass, D } from './draw.js';
 import { loadPerson, clamp, mix, ss } from './person.js';
-import { WORK, LIGHT } from './work.js';
+import { WORK, LIGHT, FILE } from './work.js';
 import { tail } from './wash.js';
 export { clamp, mix, ss, D };
 export const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], wait = ms => new Promise(r => setTimeout(r, ms));
@@ -31,7 +31,7 @@ export function makeStage(canvas) {
   const bitmap = async (src, w) => { try { const r = await fetch(src); if (!r.ok) throw r.status; return await createImageBitmap(await r.blob(), w ? { resizeWidth: w, resizeQuality: 'high' } : undefined); } catch { return image(src); } };
   const trim = max => { for (const [k, t] of kept) { if (kept.size <= max) break; if (R.board.a === t || R.board.b === t) continue; kept.delete(k); G.drop(t); } };
   St.need = src => { if (!G || !src) return Promise.resolve(null); if (kept.has(src)) { const t = kept.get(src); kept.delete(src); kept.set(src, t); return Promise.resolve(t); } if (asked.has(src)) return asked.get(src);
-    const small = S.W * Math.min(devicePixelRatio, 2) < 1300, p = bitmap(src, Math.min(2240, Math.max(1120, Math.ceil(S.W * .52 * Math.min(devicePixelRatio, 2) / 80) * 80))).then(b => { if (G.lost) return null; const t = G.picture(b); b.close && b.close(); kept.set(src, t); asked.delete(src); trim(small ? 5 : 7); St.wake(); return t; }).catch(() => { asked.delete(src); return null; }); asked.set(src, p); return p; };
+    const small = S.W * Math.min(devicePixelRatio, 2) < 1300, p = bitmap(S.W * Math.min(devicePixelRatio, 2) < 1000 && FILE[src] || src, Math.min(2240, Math.max(1120, Math.ceil(S.W * .52 * Math.min(devicePixelRatio, 2) / 80) * 80))).then(b => { if (G.lost) return null; const t = G.picture(b); b.close && b.close(); kept.set(src, t); asked.delete(src); trim(small ? 5 : 7); St.wake(); return t; }).catch(() => { asked.delete(src); return null; }); asked.set(src, p); return p; };
   St.tex = src => { const t = kept.get(src); if (!t) St.need(src); return t || null; };
 
   /* ---- letters cut clear through the frost: drawn once, letter by letter, exactly where the browser set them ---- */
@@ -77,7 +77,7 @@ export function makeStage(canvas) {
 
   /* ---- begin: the words are there at once, the person follows ---- */
   St.open = async () => {
-    was = [innerWidth, innerHeight]; addEventListener('resize', resized); St.size(); if (!G) { root.classList.add('nogl'); St.wake(); return false; }
+    was = [innerWidth, innerHeight]; addEventListener('resize', resized); if (!G) root.classList.add('nogl'); St.size(); if (!G) { St.wake(); return false; }
     G.onlost = () => { S.live = false; St.size(); St.tone(); };
     try { const [data, skin] = await Promise.all([loadPerson('/assets/person/'), image('/assets/person/hand.webp').catch(() => null)]); if (!G.person(data, skin)) throw 0; R.load(data); } catch (e) { console.error('the glass stays still:', e); root.classList.add('nogl'); St.size(); return false; }
     S.live = true; St.size(); return true; };

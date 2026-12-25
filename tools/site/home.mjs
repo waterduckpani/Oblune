@@ -1,24 +1,28 @@
 /* The home. Used by tools/build.mjs. The projects come from site/js/glass/work.js, the patterns from Bharat's own copy (content.mjs). */
 import { DOCS } from './content.mjs';
 import { WORK, ORDER } from '../../site/js/glass/work.js';
-import { head, header, menu, esc, visit, ORIGIN } from './shell.mjs';
+import { head, header, menu, esc, attr, visit } from './shell.mjs';
+import { CASES } from './cases.mjs';
+import { SEO, homeData } from './seo.mjs';
 const SERVICES = [
   ['Websites people really use: a hospital’s booking, a homestay, two publications and two Shopify stores.', ['forbaxy', 'mahatta', 'power-policy', 'article', 'viraj-mahajan', 'osse']],
   ['Apps for the phone and the browser, from the first sketch to the App Store.', ['mull', 'power-policy']],
   ['Back ends nobody sees: a booking system, a news pipeline and the APIs behind them.', ['forbaxy', 'article', 'haqdar']],
   ['AI that’s careful: agents that ask first, news that writes itself, and a voice note that finds what a family is owed.', ['alfard', 'article', 'haqdar']],
 ];
+/* the name of a service, and what it covers */
+const split = t => { const m = t.match(/^(Websites people really use|Apps for the phone and the browser|Back ends nobody sees|AI that’s careful)([^]*)$/); return [m[1], m[2].replace(/^[:,]\s*/, '').replace(/^./, c => c.toUpperCase())]; };
 const PATTERNS = [...DOCS.patterns.html.matchAll(/<li>([^]*?)<\/li>/g)].map(m => { const b = m[1].match(/<b>([^]*?)<\/b>\s*([^]*)/), rest = b[2].trim(); return [b[1].trim().replace(/:$/, '.'), rest.charAt(0).toUpperCase() + rest.slice(1)]; });
 const KINDS = ['A website', 'An online store', 'An app', 'Something with AI'], WHENS = ['As soon as we can', 'In a month or two', 'No rush'];
 const pick = (n, l) => l.map((v, i) => `<label class="pick"><input type="radio" name="${n}" value="${v}"${i ? '' : ' checked'}><span>${v}<svg viewBox="0 0 120 46" preserveAspectRatio="none" aria-hidden="true"><path d="M10 27C5 9 38 3 66 4c35 1 52 9 48 22-4 14-43 17-70 15C17 39 3 32 8 19 11 11 25 7 38 6"/></svg></span></label>`).join('');
 
-const proj = id => { const w = WORK[id]; return `<article class="proj" id="p-${id}"><a class="p-shot" href="${w.page}" tabindex="-1" aria-hidden="true"><img src="${w.shot}" width="2240" height="1400" alt="" loading="lazy" decoding="async"></a><p class="k">${w.kicker}</p><h2>${esc(w.name)}</h2><p class="l">${w.line}</p><p class="acts"><a class="btn" href="${w.page}" data-read>See the project</a>${w.url ? `<a class="ln rest" href="${w.url}" target="_blank" rel="noopener">${visit(w)}</a>` : ''}</p></article>`; };
+const proj = id => { const w = WORK[id]; return `<article class="proj" id="p-${id}"><a class="p-shot" href="${w.page}" tabindex="-1" aria-hidden="true"><img src="${w.shot}" srcset="${w.small} 1000w, ${w.shot} 2240w" sizes="(max-width:760px) 92vw, 52vw" width="2240" height="1400" alt="${attr(CASES[id].cover)}" loading="lazy" decoding="async"></a><p class="k">${w.kicker}</p><h2>${esc(w.name)}</h2><p class="l">${w.line}</p><p class="acts"><a class="btn" href="${w.page}" data-read>See the project<span class="vh">: ${esc(w.name)}, ${w.kicker}</span></a>${w.url ? `<a class="ln rest" href="${w.url}" target="_blank" rel="noopener">${visit(w)}</a>` : ''}</p></article>`; };
 
 export const home = () => `<!doctype html>
 <html lang="en" data-tone="light" data-at="hello">
 <head>
-${head({ title: 'Oblune, design and development studio in New Delhi', desc: 'Oblune designs the part in between: websites, booking systems, apps and AI that feel easy to use.', path: '/', css: ['/css/base.css', '/css/home.css'], js: ['/vendor/lenis.min.js', '/js/glass/main.js'], extra: '<link rel="preload" href="/assets/person/person.pack" as="fetch" crossorigin>\n',
-  ld: { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Oblune', url: ORIGIN + '/', logo: ORIGIN + '/assets/logo/icon-512.png', image: ORIGIN + '/assets/logo/icon-512.png', description: 'Design and development studio. Websites, booking systems, apps and AI that feel easy to use.', address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressCountry: 'IN' } } })}
+${head({ ...SEO.home, path: '/', alt: 'A person behind frosted glass, one hand on it, beside the words: There is a person on the other side', css: ['/css/base.css', '/css/home.css'], js: ['/vendor/lenis.min.js', '/js/glass/main.js'], extra: '<link rel="preload" href="/assets/person/person.pack" as="fetch" crossorigin>\n',
+  ld: homeData(SERVICES.map(([t]) => split(t))) })}
 <script>addEventListener('pagereveal',e=>{const v=e.viewTransition,f=window.navigation&&navigation.activation&&navigation.activation.from;let a;try{a=JSON.parse(sessionStorage.getItem('oblune-at'))}catch{}if(!v||!f||!f.url||!a||!a.r||window.__g&&__g.home.now||new URL(f.url).pathname.split('/')[2]!==a.id||a.w!==innerWidth)return;const i=new Image;i.className='board-shot';i.alt='';i.decoding='sync';i.src=a.src;['left','top','width','height'].forEach((k,n)=>i.style[k]=a.r[n]+'px');(document.body||document.documentElement).append(i);const d=document.documentElement,off=()=>{i.style.transition='opacity .32s';i.style.opacity=0;setTimeout(()=>i.remove(),340)},go=()=>d.classList.contains('ready')?setTimeout(off,120):requestAnimationFrame(go);v.finished.finally(go);setTimeout(()=>i.remove(),6000)})</script>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/work/*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -40,7 +44,7 @@ ${menu()}
   <nav class="names" aria-label="All nine projects"><ul>${ORDER.map(id => `<li><a class="ln" href="#p-${id}" data-at="${id}">${esc(WORK[id].name)}</a></li>`).join('')}</ul></nav>
 </div></section>
 <section class="services" id="services" data-scene="services" aria-labelledby="svc-h"><h2 class="lab" id="svc-h">What I do</h2>
-  <div class="svcs">${SERVICES.map(([t, ids]) => { const m = t.match(/^(Websites people really use|Apps for the phone and the browser|Back ends nobody sees|AI that’s careful)([^]*)$/); return `<div class="svc"><h3 class="t-h2" data-r>${m[1]}</h3><p data-r>${m[2].replace(/^[:,]\s*/, '').replace(/^./, c => c.toUpperCase())}</p><ul data-r>${ids.map(id => `<li><a class="ln" href="${WORK[id].page}" data-show="${id}">${esc(WORK[id].name)}</a></li>`).join('')}</ul></div>`; }).join('')}</div>
+  <div class="svcs">${SERVICES.map(([t, ids]) => { const [name, covers] = split(t); return `<div class="svc"><h3 class="t-h2" data-r>${name}</h3><p data-r>${covers}</p><ul data-r>${ids.map(id => `<li><a class="ln" href="${WORK[id].page}" data-show="${id}">${esc(WORK[id].name)}</a></li>`).join('')}</ul></div>`; }).join('')}</div>
 </section>
 <section class="studio" id="studio" data-scene="studio" aria-labelledby="st-h"><div class="duo"><div class="stick"><h2 class="t-display" id="st-h">Design and code, one&nbsp;pair of&nbsp;hands.</h2></div></div>
   <div class="about"><p class="big" data-r>I do the research, the UX, the design and the code myself, so nothing gets lost between the design and the build.</p><p data-r>Oblune is a studio of one. I’m Bharat Khanna, and you work with me directly, from your first message to the day it goes live.</p></div></section>
@@ -57,7 +61,7 @@ ${menu()}
 <footer class="end" data-scene="end"><div class="e-t"><p class="t-lead">It is <span class="delhi">now</span> in New&nbsp;Delhi. This light is the light here, and the glass is yours to draw&nbsp;on.</p>
   <nav class="e-n" aria-label="Footer"><ul>${[['work', 'Work'], ['services', 'Services'], ['studio', 'Studio'], ['how', 'How I work'], ['start', 'Start a project']].map(([id, t]) => `<li><a class="ln" href="#${id}" data-go="${id}" data-touch>${t}</a></li>`).join('')}</ul></nav></div>
   <div class="mark" data-cut="/assets/logo/oblune-logo-white.svg"><img src="/assets/logo/oblune-logo-ink.svg" width="357" height="84" alt="Oblune" loading="lazy"></div>
-  <p class="e-b"><span>Design and development studio</span><a class="ln" href="#main" data-go="top">Back to the top</a></p></footer>
+  <p class="e-b"><span>Design and development studio, New&nbsp;Delhi</span><a class="ln" href="#main" data-go="top">Back to the top</a></p></footer>
 </main>
 </body>
 </html>
